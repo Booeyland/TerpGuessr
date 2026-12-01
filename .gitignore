@@ -1,0 +1,11 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.local
+.env*
+!.env.example
+sources-raw.json
+nearby-raw.json
+public/photos/*.jpg
+*.tsbuildinfo

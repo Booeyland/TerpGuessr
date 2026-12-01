@@ -1,0 +1,1050 @@
+[
+  {
+    "id": "morrill-hall",
+    "locationId": "p06",
+    "answer": "Morrill Hall",
+    "aliases": ["Morrill", "Morrill Hall Building"],
+    "category": "Campus history",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My original construction cost was about $24,000.",
+        "sourceUrl": "https://umd.edu/about/history"
+      },
+      {
+        "text": "My facade has remained virtually unchanged since construction.",
+        "sourceUrl": "https://sites.google.com/umd.edu/umd-campus-history-map/home/morrill-hall"
+      },
+      {
+        "text": "I was built in 1898.",
+        "sourceUrl": "https://umd.edu/about/history"
+      },
+      {
+        "text": "My namesake was the Vermont senator behind the 1862 land-grant act.",
+        "sourceUrl": "https://sites.google.com/umd.edu/umd-campus-history-map/home/morrill-hall"
+      },
+      {
+        "text": "I am UMD's oldest academic building still in use.",
+        "sourceUrl": "https://umd.edu/about/history"
+      }
+    ],
+    "fact": "Justin S. Morrill helped establish the land-grant college system that shaped American higher education.",
+    "sources": [
+      "https://umd.edu/about/history",
+      "https://sites.google.com/umd.edu/umd-campus-history-map/home/morrill-hall"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.98432,
+      "lng": -76.944192
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27040%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "martin-hall",
+    "locationId": "p17",
+    "answer": "Glenn L. Martin Hall",
+    "aliases": [
+      "Martin Hall",
+      "Glenn Martin Hall",
+      "Engineering Classroom Building",
+      "Glenn L Martin"
+    ],
+    "category": "Engineering",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "I was built in 1949 as a center for engineering learning.",
+        "sourceUrl": "https://stamp.umd.edu/meeting_events/event_guest_services/rooms/glen_l_martin_hall_engineering"
+      },
+      {
+        "text": "I have also been called the Engineering Classroom Building.",
+        "sourceUrl": "https://stamp.umd.edu/meeting_events/event_guest_services/rooms/glen_l_martin_hall_engineering"
+      },
+      {
+        "text": "Civil and environmental engineering advising can be found in room 0147.",
+        "sourceUrl": "https://eng.umd.edu/services/contact"
+      },
+      {
+        "text": "Mechanical engineering advising is in room 2186.",
+        "sourceUrl": "https://eng.umd.edu/services/contact"
+      },
+      {
+        "text": "Aerospace engineering advising is here too, in room 3181.",
+        "sourceUrl": "https://eng.umd.edu/services/contact"
+      }
+    ],
+    "fact": "One building brings together aerospace, mechanical, and civil and environmental engineering advising.",
+    "sources": [
+      "https://stamp.umd.edu/meeting_events/event_guest_services/rooms/glen_l_martin_hall_engineering",
+      "https://eng.umd.edu/services/contact"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.988946,
+      "lng": -76.937952
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27088%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "clark-hall",
+    "locationId": "p53",
+    "answer": "A. James Clark Hall",
+    "aliases": ["Clark Hall", "A James Clark Hall", "AJC"],
+    "category": "Engineering",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My imaging suite can examine how a nano-carrier delivers a drug to a tumor.",
+        "sourceUrl": "https://eng.umd.edu/facilities/clark-hall"
+      },
+      {
+        "text": "My Innovation Lab brings students from all eight engineering departments together.",
+        "sourceUrl": "https://eng.umd.edu/facilities/clark-hall"
+      },
+      {
+        "text": "Three floors are dedicated to bioengineering and biomedical devices.",
+        "sourceUrl": "https://eng.umd.edu/facilities/clark-hall"
+      },
+      {
+        "text": "I stand behind the Kim Engineering Building and opened in November 2017.",
+        "sourceUrl": "https://bioe.umd.edu/sites/bioe.umd.edu/files/The%20Catalyst%20Issue%208.pdf"
+      },
+      {
+        "text": "I am the home of the Fischell Department of Bioengineering.",
+        "sourceUrl": "https://eng.umd.edu/facilities/clark-hall"
+      }
+    ],
+    "fact": "The building combines optical imaging, rapid prototyping, 3D printing and bioinformatics under one roof.",
+    "sources": [
+      "https://eng.umd.edu/facilities/clark-hall",
+      "https://bioe.umd.edu/sites/bioe.umd.edu/files/The%20Catalyst%20Issue%208.pdf"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.991968,
+      "lng": -76.937743
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27429%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "kim-engineering",
+    "answer": "Jeong H. Kim Engineering Building",
+    "aliases": [
+      "Kim Building",
+      "Kim Engineering",
+      "Kim Engineering Building",
+      "Jeong H Kim"
+    ],
+    "category": "Engineering",
+    "difficulty": "hard",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My namesake earned UMD's first doctorate in reliability engineering in 1991.",
+        "sourceUrl": "https://eng.umd.edu/facilities/kim-building"
+      },
+      {
+        "text": "My Space Hardware Assembly Laboratory supports small satellite and payload development.",
+        "sourceUrl": "https://eng.umd.edu/facilities/kim-building"
+      },
+      {
+        "text": "My FabLab contains three cleanrooms covering roughly 10,000 square feet.",
+        "sourceUrl": "https://eng.umd.edu/facilities/kim-building"
+      },
+      {
+        "text": "Exposed beams, glass elevator walls and color-coded pipes make my structure a teaching tool.",
+        "sourceUrl": "https://eng.umd.edu/facilities/kim-building"
+      },
+      {
+        "text": "I am the engineering research building named for Jeong H. Kim.",
+        "sourceUrl": "https://eng.umd.edu/facilities/kim-building"
+      }
+    ],
+    "fact": "Students can measure and test the building itself to explore the engineering concepts they study.",
+    "sources": ["https://eng.umd.edu/facilities/kim-building"],
+    "enabled": true,
+    "point": {
+      "lat": 38.990908,
+      "lng": -76.938044
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27225%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "bioscience-research",
+    "answer": "Bioscience Research Building",
+    "aliases": ["Biosciences Research Building", "Bioscience", "BRB"],
+    "category": "Science",
+    "difficulty": "hard",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My opening announcement highlighted research on pathogens, neuroscience and genomics.",
+        "sourceUrl": "https://www.newswise.com/articles/university-of-maryland-opens-new-bioscience-research-facility"
+      },
+      {
+        "text": "I opened in September 2007.",
+        "sourceUrl": "https://www.newswise.com/articles/university-of-maryland-opens-new-bioscience-research-facility"
+      },
+      {
+        "text": "I was designed with 35 laboratories for as many as 33 faculty-led research groups.",
+        "sourceUrl": "https://www.newswise.com/articles/university-of-maryland-opens-new-bioscience-research-facility"
+      },
+      {
+        "text": "Two of my laboratories were built as Biosafety Level 3 containment facilities.",
+        "sourceUrl": "https://www.newswise.com/articles/university-of-maryland-opens-new-bioscience-research-facility"
+      },
+      {
+        "text": "A 500-seat lecture hall joins the laboratories in this bioscience research facility.",
+        "sourceUrl": "https://www.newswise.com/articles/university-of-maryland-opens-new-bioscience-research-facility"
+      }
+    ],
+    "fact": "Shared genomics and imaging instruments were included to serve researchers from multiple disciplines.",
+    "sources": [
+      "https://www.newswise.com/articles/university-of-maryland-opens-new-bioscience-research-facility"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.988958,
+      "lng": -76.942859
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27413%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "av-williams",
+    "answer": "A.V. Williams Building",
+    "aliases": ["AV Williams", "A V Williams", "AVW", "Williams Building"],
+    "category": "Engineering",
+    "difficulty": "hard",
+    "historyRelated": false,
+    "clues": [
+      {
+        "text": "The Institute for Systems Research has its administrative offices here.",
+        "sourceUrl": "https://clarknet.eng.umd.edu/contacts"
+      },
+      {
+        "text": "My address is 8223 Paint Branch Drive.",
+        "sourceUrl": "https://clarknet.eng.umd.edu/contacts"
+      },
+      {
+        "text": "I previously housed the Department of Computer Science.",
+        "sourceUrl": "https://csic.umd.edu/about/"
+      },
+      {
+        "text": "A skybridge connects me to the Computer Science Instructional Center.",
+        "sourceUrl": "https://csic.umd.edu/about/"
+      },
+      {
+        "text": "Electrical and computer engineering advising is in my room 2426.",
+        "sourceUrl": "https://eng.umd.edu/services/contact"
+      }
+    ],
+    "fact": "The campus map identifies this engineering building as building 115.",
+    "sources": [
+      "https://clarknet.eng.umd.edu/contacts",
+      "https://csic.umd.edu/about/",
+      "https://eng.umd.edu/services/contact",
+      "https://maps.umd.edu/map/"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.990758,
+      "lng": -76.936597
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27115%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "csic",
+    "locationId": "p32",
+    "answer": "Computer Science Instructional Center",
+    "aliases": ["CSIC", "CSI", "Computer Science Instruction Center"],
+    "category": "Science",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My first class met on July 15, 2002.",
+        "sourceUrl": "https://csic.umd.edu/"
+      },
+      {
+        "text": "I also house the Center for Scientific Computation and Mathematical Modeling.",
+        "sourceUrl": "https://csic.umd.edu/"
+      },
+      {
+        "text": "My teaching spaces include one 140-seat lecture hall and two 90-seat classrooms.",
+        "sourceUrl": "https://csic.umd.edu/about/"
+      },
+      {
+        "text": "A skybridge connects me to A.V. Williams.",
+        "sourceUrl": "https://csic.umd.edu/about/"
+      },
+      {
+        "text": "I am the classroom building for the Department of Computer Science.",
+        "sourceUrl": "https://csic.umd.edu/"
+      }
+    ],
+    "fact": "Professor John Gannon helped persuade the university to build this dedicated computer science classroom facility.",
+    "sources": ["https://csic.umd.edu/", "https://csic.umd.edu/about/"],
+    "enabled": true,
+    "point": {
+      "lat": 38.98998,
+      "lng": -76.936162
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27406%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "physical-sciences",
+    "answer": "Physical Sciences Complex",
+    "aliases": ["PSC", "Physical Science Complex"],
+    "category": "Science",
+    "difficulty": "hard",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "Two levels of my laboratories extend as much as 55 feet beneath the plaza.",
+        "sourceUrl": "https://umdphysics.umd.edu/about-us/news/department-news/2014-04-25-01-07-14.html"
+      },
+      {
+        "text": "Some laboratory temperatures are controlled within half a degree Celsius.",
+        "sourceUrl": "https://umdphysics.umd.edu/about-us/news/department-news/2014-04-25-01-07-14.html"
+      },
+      {
+        "text": "My official opening took place on April 23, 2014.",
+        "sourceUrl": "https://umdphysics.umd.edu/about-us/news/department-news/2014-04-25-01-07-14.html"
+      },
+      {
+        "text": "My signature glass cone contains 953 individually shaped pieces of glass.",
+        "sourceUrl": "https://cmns.umd.edu/news-events/news/great-science-happens-here-physical-sciences-complex-opens-its-doors"
+      },
+      {
+        "text": "My elliptical atrium is a landmark for physics and astronomy research.",
+        "sourceUrl": "https://cmns.umd.edu/news-events/news/great-science-happens-here-physical-sciences-complex-opens-its-doors"
+      }
+    ],
+    "fact": "The garden at the base of the glass ellipse honors physicist and former UMD chancellor Robert Gluckstern.",
+    "sources": [
+      "https://umdphysics.umd.edu/about-us/news/department-news/2014-04-25-01-07-14.html",
+      "https://cmns.umd.edu/news-events/news/great-science-happens-here-physical-sciences-complex-opens-its-doors"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.990939,
+      "lng": -76.941514
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27415%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "chemistry",
+    "answer": "Chemistry Building",
+    "aliases": ["Chemistry", "New Chemistry Building", "Chem Building"],
+    "category": "Science",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My new 2024 facility includes about 13,000 square feet for collaboration.",
+        "sourceUrl": "https://facilities.umd.edu/about-fm/news/what-you-need-know-fall-2024-facilities"
+      },
+      {
+        "text": "It contains 34 advanced laboratories and two shared research spaces.",
+        "sourceUrl": "https://facilities.umd.edu/about-fm/news/what-you-need-know-fall-2024-facilities"
+      },
+      {
+        "text": "Quantum chemistry, sustainability and molecular nanoscience are key research themes here.",
+        "sourceUrl": "https://facilities.umd.edu/about-fm/news/what-you-need-know-fall-2024-facilities"
+      },
+      {
+        "text": "A Great Hall brings faculty and students together for lectures and celebrations.",
+        "sourceUrl": "https://www.youtube.com/watch?v=2LOvMuabWME"
+      },
+      {
+        "text": "The Department of Chemistry and Biochemistry moved into my new facility in 2024.",
+        "sourceUrl": "https://facilities.umd.edu/about-fm/news/what-you-need-know-fall-2024-facilities"
+      }
+    ],
+    "fact": "The new chemistry facility was dedicated in spring 2024 and contains 105,000 square feet.",
+    "sources": [
+      "https://facilities.umd.edu/about-fm/news/what-you-need-know-fall-2024-facilities",
+      "https://www.youtube.com/watch?v=2LOvMuabWME"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.989603,
+      "lng": -76.939656
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27091%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "biology-psychology",
+    "answer": "Biology-Psychology Building",
+    "aliases": ["Bio-Psych", "Biopsych", "Biology Psychology", "BPS"],
+    "category": "Science",
+    "difficulty": "hard",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My biology wing contains a vivarium for small mammals.",
+        "sourceUrl": "https://api.drum.lib.umd.edu/server/api/core/bitstreams/034cf6e3-d5a2-47da-ac82-8d211b88e838/content"
+      },
+      {
+        "text": "My psychology wing includes clinics as well as classrooms and laboratories.",
+        "sourceUrl": "https://api.drum.lib.umd.edu/server/api/core/bitstreams/034cf6e3-d5a2-47da-ac82-8d211b88e838/content"
+      },
+      {
+        "text": "I was constructed in 1971.",
+        "sourceUrl": "https://api.drum.lib.umd.edu/server/api/core/bitstreams/034cf6e3-d5a2-47da-ac82-8d211b88e838/content"
+      },
+      {
+        "text": "You can find me north of Hornbake Plaza.",
+        "sourceUrl": "https://api.drum.lib.umd.edu/server/api/core/bitstreams/034cf6e3-d5a2-47da-ac82-8d211b88e838/content"
+      },
+      {
+        "text": "I am divided into two wings, one for biology and one for psychology.",
+        "sourceUrl": "https://api.drum.lib.umd.edu/server/api/core/bitstreams/034cf6e3-d5a2-47da-ac82-8d211b88e838/content"
+      }
+    ],
+    "fact": "A UMD building energy study describes the different laboratory and classroom needs of its two wings.",
+    "sources": [
+      "https://api.drum.lib.umd.edu/server/api/core/bitstreams/034cf6e3-d5a2-47da-ac82-8d211b88e838/content"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.988882,
+      "lng": -76.942601
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27144%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "hj-patterson",
+    "answer": "H.J. Patterson Hall",
+    "aliases": ["HJ Patterson", "H J Patterson", "Harry Jacob Patterson Hall"],
+    "category": "Global campus",
+    "difficulty": "hard",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My namesake led the Maryland Agricultural College from 1913 to 1917.",
+        "sourceUrl": "https://hornbakelibrary.wordpress.com/2017/05/11/best-of-the-building-campaign/"
+      },
+      {
+        "text": "My cultural and language offices include Arabic and Persian Flagship programs.",
+        "sourceUrl": "https://arhu.umd.edu/about/facilities"
+      },
+      {
+        "text": "I house the Maryland Language Science Center.",
+        "sourceUrl": "https://arhu.umd.edu/about/facilities"
+      },
+      {
+        "text": "Education Abroad's office opens onto my Global Crossroads gathering area.",
+        "sourceUrl": "https://marylandglobal.umd.edu/about/events/event-calendar/first-generation-college-student-community-coffee-hour"
+      },
+      {
+        "text": "My name uses the initials of Harry Jacob Patterson.",
+        "sourceUrl": "https://hornbakelibrary.wordpress.com/2017/05/11/best-of-the-building-campaign/"
+      }
+    ],
+    "fact": "Global Crossroads hosts gatherings that connect students through study abroad and international experiences.",
+    "sources": [
+      "https://hornbakelibrary.wordpress.com/2017/05/11/best-of-the-building-campaign/",
+      "https://arhu.umd.edu/about/facilities",
+      "https://marylandglobal.umd.edu/about/events/event-calendar/first-generation-college-student-community-coffee-hour"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.987077,
+      "lng": -76.943597
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27073%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "holzapfel",
+    "answer": "Holzapfel Hall",
+    "aliases": ["Holzapfel", "Holtzapfel Hall", "Holtzapfel"],
+    "category": "Campus history",
+    "difficulty": "hard",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "Workers found a forgotten 1930s model of an unrealized UMD campus in my attic.",
+        "sourceUrl": "https://terp.umd.edu/a-model-campus"
+      },
+      {
+        "text": "The Horticulture Department occupied me in the 1930s.",
+        "sourceUrl": "https://larch.umd.edu/about/our-program"
+      },
+      {
+        "text": "In 1954, I was named for a former Board of Regents chairman.",
+        "sourceUrl": "https://www.umgc.edu/content/dam/umgc/documents/arts-and-diversity/art-catalogs/umuc-r-benjamin-jones-catalog.pdf"
+      },
+      {
+        "text": "My historic structure was incorporated into the Edward St. John Learning and Teaching Center.",
+        "sourceUrl": "https://terp.umd.edu/a-model-campus"
+      },
+      {
+        "text": "My namesake, Henry Holzapfel Jr., was known for expertise in horticulture.",
+        "sourceUrl": "https://www.umgc.edu/content/dam/umgc/documents/arts-and-diversity/art-catalogs/umuc-r-benjamin-jones-catalog.pdf"
+      }
+    ],
+    "fact": "The attic model was made of wood and cardboard and measured about five by three-and-a-half feet.",
+    "sources": [
+      "https://terp.umd.edu/a-model-campus",
+      "https://larch.umd.edu/about/our-program",
+      "https://www.umgc.edu/content/dam/umgc/documents/arts-and-diversity/art-catalogs/umuc-r-benjamin-jones-catalog.pdf"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.987068,
+      "lng": -76.941735
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27226%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "skinner",
+    "answer": "Skinner Building",
+    "aliases": ["Skinner", "Skinner Hall"],
+    "category": "Campus history",
+    "difficulty": "hard",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "Architect Howard W. Cutler designed me.",
+        "sourceUrl": "https://sites.google.com/umd.edu/umd-campus-history-map/home/skinner-building"
+      },
+      {
+        "text": "I was constructed in 1917.",
+        "sourceUrl": "https://sites.google.com/umd.edu/umd-campus-history-map/home/skinner-building"
+      },
+      {
+        "text": "My namesake chaired the Board of Regents from 1935 to 1941.",
+        "sourceUrl": "https://sites.google.com/umd.edu/umd-campus-history-map/home/skinner-building"
+      },
+      {
+        "text": "The Department of Philosophy has its home here.",
+        "sourceUrl": "https://arhu.umd.edu/about/facilities"
+      },
+      {
+        "text": "I also house the Department of Communication, in a building named for W.W. Skinner.",
+        "sourceUrl": "https://arhu.umd.edu/about/facilities"
+      }
+    ],
+    "fact": "Facilities records list a 1992 renovation of this early twentieth-century academic building.",
+    "sources": [
+      "https://sites.google.com/umd.edu/umd-campus-history-map/home/skinner-building",
+      "https://arhu.umd.edu/about/facilities",
+      "https://facilities.umd.edu/info-resources/building-inventory?page=1&search="
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.984907,
+      "lng": -76.941853
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27044%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "taliaferro",
+    "answer": "Taliaferro Hall",
+    "aliases": ["Taliaferro", "Tolliver Hall", "Tolliver"],
+    "category": "Campus history",
+    "difficulty": "hard",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My namesake served as dean of both Engineering and Arts and Sciences.",
+        "sourceUrl": "https://sites.google.com/umd.edu/umd-campus-history-map/home/taliaferro-hall"
+      },
+      {
+        "text": "My cornerstone describes a dedication in 1908.",
+        "sourceUrl": "https://sites.google.com/umd.edu/umd-campus-history-map/home/taliaferro-hall"
+      },
+      {
+        "text": "The Meyerhoff Program and Center for Jewish Studies has assigned space here.",
+        "sourceUrl": "https://facilities.umd.edu/info-resources/building-inventory?page=1&search="
+      },
+      {
+        "text": "History faculty work in this hall.",
+        "sourceUrl": "https://arhu.umd.edu/about/facilities"
+      },
+      {
+        "text": "My unusual name is pronounced 'Tolliver.'",
+        "sourceUrl": "https://sites.google.com/umd.edu/umd-campus-history-map/home/taliaferro-hall"
+      }
+    ],
+    "fact": "The hall honors Thomas Hardy Taliaferro; its spelling and local pronunciation often surprise new Terps.",
+    "sources": [
+      "https://sites.google.com/umd.edu/umd-campus-history-map/home/taliaferro-hall",
+      "https://facilities.umd.edu/info-resources/building-inventory?page=1&search=",
+      "https://arhu.umd.edu/about/facilities"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.984847,
+      "lng": -76.943115
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27043%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "francis-scott-key",
+    "answer": "Francis Scott Key Hall",
+    "aliases": ["FSK", "Key Hall", "Francis Scott Key"],
+    "category": "Campus history",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "Facilities records list my construction year as 1932.",
+        "sourceUrl": "https://facilities.umd.edu/info-resources/building-inventory?page=1&search="
+      },
+      {
+        "text": "I underwent a renovation in 2003.",
+        "sourceUrl": "https://facilities.umd.edu/info-resources/building-inventory?page=1&search="
+      },
+      {
+        "text": "History is one of the departments housed here.",
+        "sourceUrl": "https://arhu.umd.edu/about/facilities"
+      },
+      {
+        "text": "The College of Arts and Humanities Dean's Office is in this building.",
+        "sourceUrl": "https://arhu.umd.edu/about/facilities"
+      },
+      {
+        "text": "I am named for the author of 'The Star-Spangled Banner.'",
+        "sourceUrl": "https://arhu.umd.edu/about/facilities"
+      }
+    ],
+    "fact": "History faculty and the Arts and Humanities dean share this campus building.",
+    "sources": [
+      "https://facilities.umd.edu/info-resources/building-inventory?page=1&search=",
+      "https://arhu.umd.edu/about/facilities"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.985067,
+      "lng": -76.94312
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27048%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "parren-mitchell",
+    "answer": "Parren J. Mitchell Art-Sociology Building",
+    "aliases": [
+      "Art-Sociology",
+      "Art Sociology",
+      "ASY",
+      "Parren Mitchell Building",
+      "Parren J Mitchell Art Sociology Building"
+    ],
+    "category": "Arts and culture",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My namesake helped found the Congressional Black Caucus.",
+        "sourceUrl": "https://arhu.umd.edu/events/parren-mitchell-art-sociology-building-dedication-ceremony"
+      },
+      {
+        "text": "He became Maryland's first Black member of Congress.",
+        "sourceUrl": "https://arhu.umd.edu/events/parren-mitchell-art-sociology-building-dedication-ceremony"
+      },
+      {
+        "text": "He was the first African American student to take graduate classes at College Park.",
+        "sourceUrl": "https://arhu.umd.edu/events/parren-mitchell-art-sociology-building-dedication-ceremony"
+      },
+      {
+        "text": "My dedication under his name took place in December 2015.",
+        "sourceUrl": "https://arhu.umd.edu/events/parren-mitchell-art-sociology-building-dedication-ceremony"
+      },
+      {
+        "text": "Art, Art History and Archaeology, and the university's Art Gallery are housed here.",
+        "sourceUrl": "https://arhu.umd.edu/about/facilities"
+      }
+    ],
+    "fact": "The Board of Regents unanimously approved naming the Art-Sociology Building for Parren Mitchell.",
+    "sources": [
+      "https://arhu.umd.edu/events/parren-mitchell-art-sociology-building-dedication-ceremony",
+      "https://arhu.umd.edu/about/facilities"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.985268,
+      "lng": -76.947703
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27146%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "tawes",
+    "answer": "Tawes Hall",
+    "aliases": ["Tawes", "Tawes Fine Arts Building", "Tawes Theatre"],
+    "category": "Arts and culture",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My Ulrich Recital Hall seats 172 guests.",
+        "sourceUrl": "https://theclarice.umd.edu/ulrich-recital-hall"
+      },
+      {
+        "text": "I was constructed in 1965.",
+        "sourceUrl": "https://sites.google.com/umd.edu/umd-campus-history-map/home/tawes-hall"
+      },
+      {
+        "text": "I was renovated in 2016.",
+        "sourceUrl": "https://sites.google.com/umd.edu/umd-campus-history-map/home/tawes-hall"
+      },
+      {
+        "text": "My namesake was Maryland governor from 1958 to 1966.",
+        "sourceUrl": "https://sites.google.com/umd.edu/umd-campus-history-map/home/tawes-hall"
+      },
+      {
+        "text": "English and American Studies occupy this former fine arts building.",
+        "sourceUrl": "https://sites.google.com/umd.edu/umd-campus-history-map/home/tawes-hall"
+      }
+    ],
+    "fact": "The recital hall honors Homer Ulrich, a former professor and chairman of the Department of Music.",
+    "sources": [
+      "https://theclarice.umd.edu/ulrich-recital-hall",
+      "https://sites.google.com/umd.edu/umd-campus-history-map/home/tawes-hall"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.985955,
+      "lng": -76.94827
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27141%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "knight",
+    "answer": "Knight Hall",
+    "aliases": [
+      "John S and James L Knight Hall",
+      "John S. & James L. Knight Hall",
+      "Knight"
+    ],
+    "category": "Arts and culture",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My students can work in a 24-hour space called the News Bubble.",
+        "sourceUrl": "https://merrill.umd.edu/schedule-a-visit"
+      },
+      {
+        "text": "The National Association of Black Journalists has its home here.",
+        "sourceUrl": "https://merrill.umd.edu/schedule-a-visit"
+      },
+      {
+        "text": "My facilities include a newsroom, Studio C and two podcast studios.",
+        "sourceUrl": "https://merrill.umd.edu/schedule-a-visit"
+      },
+      {
+        "text": "I stand at the corner of Campus Drive and Lot 1.",
+        "sourceUrl": "https://merrill.umd.edu/schedule-a-visit"
+      },
+      {
+        "text": "I became the Philip Merrill College of Journalism's home on April 21, 2010.",
+        "sourceUrl": "https://merrill.umd.edu/schedule-a-visit"
+      }
+    ],
+    "fact": "Knight Hall was built as a $30 million home for journalism education.",
+    "sources": ["https://merrill.umd.edu/schedule-a-visit"],
+    "enabled": true,
+    "point": {
+      "lat": 38.986798,
+      "lng": -76.948542
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27417%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "reckord",
+    "answer": "Reckord Armory",
+    "aliases": ["Armory", "The Armory", "Reckord", "Reckford Armory"],
+    "category": "Sports and recreation",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "I opened in 1944 as the Health and Human Performance Building.",
+        "sourceUrl": "https://umd.edu/about/history"
+      },
+      {
+        "text": "I was named for Major General Milton A. Reckord.",
+        "sourceUrl": "https://stamp.umd.edu/meeting_events/event_guest_services/rooms/armory"
+      },
+      {
+        "text": "Three classroom spaces here can be reserved by student organizations.",
+        "sourceUrl": "https://stamp.umd.edu/meeting_events/event_guest_services/rooms/armory"
+      },
+      {
+        "text": "I sit off Route 1 between the Mitchell and Lee Buildings.",
+        "sourceUrl": "https://recwell.umd.edu/reckord-armory"
+      },
+      {
+        "text": "My four-court gym hosts intramural sports and club practices.",
+        "sourceUrl": "https://recwell.umd.edu/reckord-armory"
+      }
+    ],
+    "fact": "The original building combined classrooms, a gym and space for ROTC activities.",
+    "sources": [
+      "https://umd.edu/about/history",
+      "https://stamp.umd.edu/meeting_events/event_guest_services/rooms/armory",
+      "https://recwell.umd.edu/reckord-armory"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.986037,
+      "lng": -76.938929
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27078%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "ritchie",
+    "answer": "Ritchie Coliseum",
+    "aliases": ["Ritchie", "Ritchie Gym", "Ritchie Coliseum Gym"],
+    "category": "Sports and recreation",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "During the 1950s, I doubled as living quarters for the wrestling team.",
+        "sourceUrl": "https://umterps.com/news/1999/12/1/207275291"
+      },
+      {
+        "text": "I was rededicated on September 20, 1997 after renovation.",
+        "sourceUrl": "https://recwell.umd.edu/sites/default/files/2021-08/FacilitiesBrochure.pdf"
+      },
+      {
+        "text": "My arena has an 11,000-square-foot floating maple floor.",
+        "sourceUrl": "https://recwell.umd.edu/sites/default/files/2021-08/FacilitiesBrochure.pdf"
+      },
+      {
+        "text": "You can find me on Route 1 near Fraternity Row.",
+        "sourceUrl": "https://umterps.com/news/1999/12/1/207275291"
+      },
+      {
+        "text": "I was Maryland's home athletic venue before Cole Field House opened in 1955.",
+        "sourceUrl": "https://recwell.umd.edu/sites/default/files/2021-08/FacilitiesBrochure.pdf"
+      }
+    ],
+    "fact": "The original facility opened in 1931; the 1990s renovation gave it a new life as a recreation and event space.",
+    "sources": [
+      "https://umterps.com/news/1999/12/1/207275291",
+      "https://recwell.umd.edu/sites/default/files/2021-08/FacilitiesBrochure.pdf"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.985042,
+      "lng": -76.936444
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27004%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "stadium-drive-garage",
+    "locationId": "p18",
+    "answer": "Stadium Drive Garage",
+    "aliases": [
+      "Stadium Drive Parking Garage",
+      "SDG",
+      "Maryland Stadium Drive Garage",
+      "Stadium Garage"
+    ],
+    "category": "Getting around",
+    "difficulty": "hard",
+    "historyRelated": false,
+    "clues": [
+      {
+        "text": "Six electric-vehicle charging spaces are on my north side near the atrium.",
+        "sourceUrl": "https://transportation.umd.edu/sites/default/files/2025-11/ChargingStationMap.pdf"
+      },
+      {
+        "text": "I can provide prepaid evening and weekend parking for performing arts events.",
+        "sourceUrl": "https://cvs.umd.edu/visit/visitor-parking"
+      },
+      {
+        "text": "The Riggs Alumni Center is one of my immediate neighbors.",
+        "sourceUrl": "https://cvs.umd.edu/visit/visitor-parking"
+      },
+      {
+        "text": "The Clarice is another nearby destination for people who park here.",
+        "sourceUrl": "https://cvs.umd.edu/visit/visitor-parking"
+      },
+      {
+        "text": "I am the parking garage adjacent to SECU Stadium.",
+        "sourceUrl": "https://cvs.umd.edu/visit/visitor-parking"
+      }
+    ],
+    "fact": "This garage serves visitors to sports, performing arts and alumni destinations.",
+    "sources": [
+      "https://transportation.umd.edu/sites/default/files/2025-11/ChargingStationMap.pdf",
+      "https://cvs.umd.edu/visit/visitor-parking"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.991055,
+      "lng": -76.948555
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27218%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "community-learning-garden",
+    "locationId": "p54",
+    "answer": "Community Learning Garden",
+    "aliases": ["CLG", "Learning Garden", "Public Health Garden"],
+    "category": "Gardens and outdoors",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "I began in 2010 under the name Public Health Garden.",
+        "sourceUrl": "https://innovate.umd.edu/socialinnovation"
+      },
+      {
+        "text": "My stormwater system stores water in a 2,600-gallon cistern.",
+        "sourceUrl": "https://sustainability.umd.edu/topics/water-initiatives"
+      },
+      {
+        "text": "A solar-powered pump moves reclaimed water to irrigation barrels.",
+        "sourceUrl": "https://sustainability.umd.edu/topics/water-initiatives"
+      },
+      {
+        "text": "My student-grown produce supports the Campus Pantry.",
+        "sourceUrl": "https://innovate.umd.edu/socialinnovation"
+      },
+      {
+        "text": "Find my raised beds and terraces between Eppley and the School of Public Health.",
+        "sourceUrl": "https://innovate.umd.edu/socialinnovation"
+      }
+    ],
+    "fact": "The garden also contains an orchard and a tea garden, giving students several ways to learn about growing food.",
+    "sources": [
+      "https://innovate.umd.edu/socialinnovation",
+      "https://sustainability.umd.edu/topics/water-initiatives"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.993302,
+      "lng": -76.944233
+    },
+    "coordinateSource": "https://www.openstreetmap.org/way/626516691"
+  },
+  {
+    "id": "weber-garden",
+    "locationId": "p16",
+    "answer": "Weber Memorial Garden",
+    "aliases": ["Weber Garden", "Joseph Weber Garden", "Weber Memorial"],
+    "category": "Gardens and outdoors",
+    "difficulty": "hard",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "Dianthus, lambs ear and oakleaf hydrangea grow here.",
+        "sourceUrl": "https://arboretum.umd.edu/weber-memorial-garden"
+      },
+      {
+        "text": "I was installed in fall 2018.",
+        "sourceUrl": "https://arboretum.umd.edu/weber-memorial-garden"
+      },
+      {
+        "text": "I am on the south side of the Physical Sciences Complex.",
+        "sourceUrl": "https://arboretum.umd.edu/weber-memorial-garden"
+      },
+      {
+        "text": "My solid aluminum cylinders were once cores of gravitational-wave bar detectors.",
+        "sourceUrl": "https://arboretum.umd.edu/weber-memorial-garden"
+      },
+      {
+        "text": "I honor Professor Joseph Weber and his pioneering detector experiments.",
+        "sourceUrl": "https://arboretum.umd.edu/weber-memorial-garden"
+      }
+    ],
+    "fact": "Weber suspended each detector bar at its middle and used sensors to seek tiny vibrations from gravitational waves.",
+    "sources": ["https://arboretum.umd.edu/weber-memorial-garden"],
+    "enabled": true,
+    "point": {
+      "lat": 38.99068,
+      "lng": -76.941509
+    },
+    "coordinateSource": "https://www.openstreetmap.org/way/975832614"
+  },
+  {
+    "id": "hotel-umd",
+    "locationId": "p34",
+    "answer": "The Hotel at the University of Maryland",
+    "aliases": ["The Hotel", "Hotel UMD", "The Hotel at UMD", "UMD Hotel"],
+    "category": "College Park",
+    "difficulty": "easy",
+    "historyRelated": false,
+    "clues": [
+      {
+        "text": "Southern Management Companies owns and manages me.",
+        "sourceUrl": "https://www.thehotelumd.com/content/uploads/2025/03/The-Hotel-at-the-University-of-Maryland-Art-in-the-Hotel-Press-Release.pdf"
+      },
+      {
+        "text": "I have 297 guest rooms and suites.",
+        "sourceUrl": "https://www.thehotelumd.com/content/uploads/2025/03/The-Hotel-at-the-University-of-Maryland-Art-in-the-Hotel-Press-Release.pdf"
+      },
+      {
+        "text": "My amenities include an indoor pool and a spa.",
+        "sourceUrl": "https://www.thehotelumd.com/content/uploads/2025/03/The-Hotel-at-the-University-of-Maryland-Art-in-the-Hotel-Press-Release.pdf"
+      },
+      {
+        "text": "UMD's Visitor Center is located off my main lobby.",
+        "sourceUrl": "https://admissions.umd.edu/page/visitor-center"
+      },
+      {
+        "text": "I am the hotel at 7777 Baltimore Avenue, with UMD's Visitor Center in my lobby.",
+        "sourceUrl": "https://admissions.umd.edu/page/visitor-center"
+      }
+    ],
+    "fact": "A tunnel lined with video displays leads prospective students from the Visitor Center toward its information-session auditorium.",
+    "sources": [
+      "https://www.thehotelumd.com/content/uploads/2025/03/The-Hotel-at-the-University-of-Maryland-Art-in-the-Hotel-Press-Release.pdf",
+      "https://admissions.umd.edu/page/visitor-center"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.98697,
+      "lng": -76.935185
+    },
+    "coordinateSource": "https://www.openstreetmap.org/node/10259709706"
+  },
+  {
+    "id": "board-and-brew",
+    "answer": "The Board and Brew",
+    "aliases": ["Board and Brew", "Board & Brew", "The Board & Brew", "B&B"],
+    "category": "College Park",
+    "difficulty": "easy",
+    "historyRelated": false,
+    "clues": [
+      {
+        "text": "My specialty coffee comes from the local roaster Open Seas.",
+        "sourceUrl": "https://theboardandbrew.com/college-park"
+      },
+      {
+        "text": "My menu stretches from breakfast platters to house-made desserts.",
+        "sourceUrl": "https://theboardandbrew.com/college-park"
+      },
+      {
+        "text": "My collection includes strategy, party and dexterity games.",
+        "sourceUrl": "https://theboardandbrew.com/college-park"
+      },
+      {
+        "text": "You can find my College Park cafe at 8150 Baltimore Avenue.",
+        "sourceUrl": "https://theboardandbrew.com/college-park"
+      },
+      {
+        "text": "My name combines tabletop games with something you might brew.",
+        "sourceUrl": "https://theboardandbrew.com/college-park"
+      }
+    ],
+    "fact": "The cafe invites students, families and friends to share food and play games around the same table.",
+    "sources": ["https://theboardandbrew.com/college-park"],
+    "enabled": true,
+    "point": {
+      "lat": 38.991571,
+      "lng": -76.933875
+    },
+    "coordinateSource": "https://www.openstreetmap.org/node/3732014189"
+  }
+]

@@ -1,0 +1,1109 @@
+[
+  {
+    "id": "mckeldin-library",
+    "locationId": "p15",
+    "answer": "McKeldin Library",
+    "aliases": ["McKeldin", "McKeldin Library Main"],
+    "category": "Libraries",
+    "difficulty": "easy",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My original building dates to 1958.",
+        "sourceUrl": "https://facilities.umd.edu/info-resources/building-inventory/bldg-035"
+      },
+      {
+        "text": "My books are organized using the Library of Congress classification system.",
+        "sourceUrl": "https://www.lib.umd.edu/sites/default/files/2023-08/Answer%20Key%20-%20McKeldin%20Library%20Scavenger%20Hunt.pdf"
+      },
+      {
+        "text": "Four of my seven floors, floors four through seven, are quiet zones.",
+        "sourceUrl": "https://www.lib.umd.edu/sites/default/files/2023-08/Answer%20Key%20-%20McKeldin%20Library%20Scavenger%20Hunt.pdf"
+      },
+      {
+        "text": "A bronze terrapin watches over the Mall outside my entrance.",
+        "sourceUrl": "https://umd.edu/about/landmarks"
+      },
+      {
+        "text": "I am UMD's main campus library, standing at the top of the Mall.",
+        "sourceUrl": "https://prangecollection.wordpress.com/page/6/"
+      }
+    ],
+    "fact": "The library's seven floors include a fourth-floor Writing Center.",
+    "sources": [
+      "https://facilities.umd.edu/info-resources/building-inventory/bldg-035",
+      "https://www.lib.umd.edu/sites/default/files/2023-08/Answer%20Key%20-%20McKeldin%20Library%20Scavenger%20Hunt.pdf",
+      "https://umd.edu/about/landmarks",
+      "https://prangecollection.wordpress.com/page/6/"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.985971,
+      "lng": -76.945108
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27035%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "mckeldin-mall",
+    "locationId": "p01",
+    "answer": "McKeldin Mall",
+    "aliases": ["The Mall"],
+    "category": "Landmarks",
+    "difficulty": "easy",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My sidewalks follow paths students once wore into the grass.",
+        "sourceUrl": "https://umd.edu/about/landmarks"
+      },
+      {
+        "text": "My central sundial was a gift that included support from the Class of 1965.",
+        "sourceUrl": "https://umd.edu/about/landmarks"
+      },
+      {
+        "text": "Words from Roosevelt and Martin Luther King Jr. appear at my fountain.",
+        "sourceUrl": "https://umd.edu/about/landmarks"
+      },
+      {
+        "text": "A 250-foot fountain honors the campus Omicron Delta Kappa chapter here.",
+        "sourceUrl": "https://umd.edu/about/landmarks"
+      },
+      {
+        "text": "I am the grassy expanse between the administration building and UMD's main library.",
+        "sourceUrl": "https://umd.edu/about/landmarks"
+      }
+    ],
+    "fact": "The Class of 1990 helped fund a renovation of the Mall's sundial.",
+    "sources": ["https://umd.edu/about/landmarks"],
+    "enabled": true,
+    "point": {
+      "lat": 38.985994,
+      "lng": -76.942344
+    },
+    "coordinateSource": "https://www.openstreetmap.org/way/27643847"
+  },
+  {
+    "id": "stamp-student-union",
+    "locationId": "p03",
+    "answer": "Adele H. Stamp Student Union",
+    "aliases": [
+      "Stamp",
+      "Stamp Student Union",
+      "The Stamp",
+      "Adele Hagner Stamp Union"
+    ],
+    "category": "Student life",
+    "difficulty": "easy",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My namesake began as Dean of Women on a one-year contract in 1922.",
+        "sourceUrl": "https://stamp.umd.edu/about_stamp_student_union"
+      },
+      {
+        "text": "The Regents gave me my current namesake in 1983.",
+        "sourceUrl": "https://stamp.umd.edu/about_stamp_student_union"
+      },
+      {
+        "text": "You can find contemporary art in room 1220 inside me.",
+        "sourceUrl": "https://stamp.umd.edu/visit/explore_our_spaces/stamp_gallery"
+      },
+      {
+        "text": "My food options include the Maryland Dairy and a campus food court.",
+        "sourceUrl": "https://cvs.umd.edu/visit/dining-maryland"
+      },
+      {
+        "text": "Jim Henson and Kermit sit together outside this student union.",
+        "sourceUrl": "https://umd.edu/about/landmarks"
+      }
+    ],
+    "fact": "Adele Hagner Stamp served as UMD's Dean of Women for 38 years, until 1960.",
+    "sources": [
+      "https://stamp.umd.edu/about_stamp_student_union",
+      "https://stamp.umd.edu/visit/explore_our_spaces/stamp_gallery",
+      "https://cvs.umd.edu/visit/dining-maryland",
+      "https://umd.edu/about/landmarks"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.988169,
+      "lng": -76.944692
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27163%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "hornbake-library",
+    "locationId": "p10",
+    "answer": "Hornbake Library",
+    "aliases": [
+      "Hornbake",
+      "R Lee Hornbake Library",
+      "R. Lee Hornbake Library"
+    ],
+    "category": "Libraries",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "I opened in 1972 as the Undergraduate Library and received my present name in 1980.",
+        "sourceUrl": "https://umd.edu/about/history"
+      },
+      {
+        "text": "A replica of author Katherine Anne Porter's personal library is inside me.",
+        "sourceUrl": "https://www.lib.umd.edu/visit/libraries/hornbake"
+      },
+      {
+        "text": "My ground-floor letterpress studio brings the history of printing to life.",
+        "sourceUrl": "https://www.lib.umd.edu/visit/libraries/hornbake"
+      },
+      {
+        "text": "My first-floor Maryland Room is a reading room for rare materials.",
+        "sourceUrl": "https://www.lib.umd.edu/visit/libraries/hornbake"
+      },
+      {
+        "text": "I am the Campus Drive library that houses Special Collections and University Archives.",
+        "sourceUrl": "https://www.lib.umd.edu/visit/libraries/hornbake"
+      }
+    ],
+    "fact": "Collections here include postwar Japanese material as well as university history, labor history and rare books.",
+    "sources": [
+      "https://umd.edu/about/history",
+      "https://www.lib.umd.edu/visit/libraries/hornbake"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.988173,
+      "lng": -76.941582
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27147%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "eppley-recreation-center",
+    "locationId": "p14",
+    "answer": "Eppley Recreation Center",
+    "aliases": ["Eppley", "ERC", "Geary F Eppley Recreation Center"],
+    "category": "Recreation",
+    "difficulty": "easy",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "I opened in 1998.",
+        "sourceUrl": "https://recwell.umd.edu/eppley-recreation-center-0"
+      },
+      {
+        "text": "The Adventure Program rents outdoor gear from my lower level.",
+        "sourceUrl": "https://recwell.umd.edu/facilities/facilities"
+      },
+      {
+        "text": "My options include bouldering, squash and racquetball.",
+        "sourceUrl": "https://recwell.umd.edu/eppley-recreation-center-0"
+      },
+      {
+        "text": "A student boardroom overlooks my indoor natatorium.",
+        "sourceUrl": "https://recwell.umd.edu/eppley-recreation-center-0"
+      },
+      {
+        "text": "I am the North Campus recreation center across from the Heritage Community.",
+        "sourceUrl": "https://recwell.umd.edu/eppley-recreation-center-0"
+      }
+    ],
+    "fact": "The full name honors Geary F. Eppley.",
+    "sources": [
+      "https://recwell.umd.edu/eppley-recreation-center-0",
+      "https://recwell.umd.edu/facilities/facilities"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.993578,
+      "lng": -76.945202
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27068%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "memorial-chapel",
+    "locationId": "p13",
+    "answer": "Memorial Chapel",
+    "aliases": ["The Chapel", "UMD Chapel", "Maryland Memorial Chapel"],
+    "category": "Landmarks",
+    "difficulty": "easy",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "In 1946, four students gathered 1,348 signatures seeking a campus interdenominational worship space.",
+        "sourceUrl": "https://stamp.umd.edu/visit/memorial_chapel"
+      },
+      {
+        "text": "My dedication took place on October 12, 1952.",
+        "sourceUrl": "https://stamp.umd.edu/visit/memorial_chapel"
+      },
+      {
+        "text": "I honor university community members who died in military service.",
+        "sourceUrl": "https://stamp.umd.edu/visit/memorial_chapel"
+      },
+      {
+        "text": "A garden for reflection and remembrance lies beside me.",
+        "sourceUrl": "https://stamp.umd.edu/visit/memorial_chapel/gardens"
+      },
+      {
+        "text": "I am the multifaith chapel at 7744 Regents Drive, hosting worship, weddings and concerts.",
+        "sourceUrl": "https://stamp.umd.edu/visit/memorial_chapel"
+      }
+    ],
+    "fact": "The original veterans' memorial book listed 209 names and is preserved by University Archives.",
+    "sources": [
+      "https://stamp.umd.edu/visit/memorial_chapel",
+      "https://stamp.umd.edu/visit/memorial_chapel/gardens",
+      "https://stamp.umd.edu/visit/memorial_chapel/veterans_memorial"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.984158,
+      "lng": -76.940902
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27009%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "secu-stadium",
+    "locationId": "p04",
+    "answer": "SECU Stadium",
+    "aliases": [
+      "Maryland Stadium",
+      "Byrd Stadium",
+      "Capital One Field",
+      "SECU"
+    ],
+    "category": "Athletics",
+    "difficulty": "easy",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "Queen Elizabeth II visited me for a football game in 1957.",
+        "sourceUrl": "https://umterps.com/facilities/secu-stadium/1"
+      },
+      {
+        "text": "My first game ended with Maryland beating Navy 35–21 on September 30, 1950.",
+        "sourceUrl": "https://umterps.com/facilities/secu-stadium/1"
+      },
+      {
+        "text": "I have also hosted the NCAA Men's Lacrosse Final Four.",
+        "sourceUrl": "https://umterps.com/facilities/secu-stadium/1"
+      },
+      {
+        "text": "I debuted my current credit-union name during a 2022 win over Michigan State.",
+        "sourceUrl": "https://umterps.com/facilities/secu-stadium/1"
+      },
+      {
+        "text": "I am the outdoor home of Maryland Terrapins football.",
+        "sourceUrl": "https://umterps.com/facilities/secu-stadium/1"
+      }
+    ],
+    "fact": "The stadium's original construction cost was $1 million in 1950.",
+    "sources": ["https://umterps.com/facilities/secu-stadium/1"],
+    "enabled": true,
+    "point": {
+      "lat": 38.990302,
+      "lng": -76.947344
+    },
+    "coordinateSource": "https://www.openstreetmap.org/way/23547175"
+  },
+  {
+    "id": "xfinity-center",
+    "answer": "XFINITY Center",
+    "aliases": ["Xfinity", "Comcast Center", "Xfinity Arena"],
+    "category": "Athletics",
+    "difficulty": "easy",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "I was completed in fall 2002.",
+        "sourceUrl": "https://umterps.com/facilities/xfinity-center/8"
+      },
+      {
+        "text": "My first game was a 64–49 Maryland win over Miami of Ohio.",
+        "sourceUrl": "https://umterps.com/facilities/xfinity-center/8"
+      },
+      {
+        "text": "Gymnastics competitions share my floor with university and community events.",
+        "sourceUrl": "https://umterps.com/facilities/xfinity-center/8"
+      },
+      {
+        "text": "My basketball seating capacity is 17,300.",
+        "sourceUrl": "https://umterps.com/facilities/xfinity-center/8"
+      },
+      {
+        "text": "I am the home arena for Maryland men's and women's basketball.",
+        "sourceUrl": "https://umterps.com/facilities/xfinity-center/8"
+      }
+    ],
+    "fact": "The arena's first game took place on November 11, 2002.",
+    "sources": ["https://umterps.com/facilities/xfinity-center/8"],
+    "enabled": true,
+    "point": {
+      "lat": 38.99555,
+      "lng": -76.941242
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27360%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "the-clarice",
+    "answer": "The Clarice Smith Performing Arts Center",
+    "aliases": [
+      "The Clarice",
+      "Clarice",
+      "Clarice Smith Performing Arts Center",
+      "CSPAC"
+    ],
+    "category": "Arts",
+    "difficulty": "medium",
+    "historyRelated": false,
+    "clues": [
+      {
+        "text": "A wood-sprung dance floor and a black-box theater are among my specialized spaces.",
+        "sourceUrl": "https://theclarice.umd.edu/visit-us/venues"
+      },
+      {
+        "text": "My library contains performing-arts collections and international piano archives.",
+        "sourceUrl": "https://theclarice.umd.edu/about"
+      },
+      {
+        "text": "I house both the School of Music and Theatre, Dance, and Performance Studies.",
+        "sourceUrl": "https://theclarice.umd.edu/about"
+      },
+      {
+        "text": "My six main venues include Kay Theatre and Dekelboum Concert Hall.",
+        "sourceUrl": "https://theclarice.umd.edu/visit-us/venues"
+      },
+      {
+        "text": "I am UMD's performing arts center, usually called by a woman's first name.",
+        "sourceUrl": "https://theclarice.umd.edu/about"
+      }
+    ],
+    "fact": "The intimate Gildenhorn Recital Hall seats 297 and is known as a jewel box.",
+    "sources": [
+      "https://theclarice.umd.edu/about",
+      "https://theclarice.umd.edu/visit-us/venues"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.990689,
+      "lng": -76.950585
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27386%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "iribe-center",
+    "answer": "Brendan Iribe Center for Computer Science and Engineering",
+    "aliases": ["Iribe", "Iribe Center", "Brendan Iribe Center", "IRB"],
+    "category": "Academics",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My opening celebration was held on April 27, 2019.",
+        "sourceUrl": "https://umdrightnow.umd.edu/news-releases/umd-celebrate-opening-brendan-iribe-center-computer-science-and-engineering"
+      },
+      {
+        "text": "Open work areas and makerspaces were designed to be filled with natural light.",
+        "sourceUrl": "https://iribe.umd.edu/"
+      },
+      {
+        "text": "My six floors support research including robotics, computer vision and augmented reality.",
+        "sourceUrl": "https://iribe.umd.edu/"
+      },
+      {
+        "text": "I bring the Department of Computer Science together with UMIACS.",
+        "sourceUrl": "https://iribe.umd.edu/"
+      },
+      {
+        "text": "The Breakpoint cafe is inside this computer science and engineering center.",
+        "sourceUrl": "https://www.dining.umd.edu/hours/open-now"
+      }
+    ],
+    "fact": "The building's opening announcement described it as a technology hub in a new innovation district.",
+    "sources": [
+      "https://iribe.umd.edu/",
+      "https://umdrightnow.umd.edu/news-releases/umd-celebrate-opening-brendan-iribe-center-computer-science-and-engineering",
+      "https://www.dining.umd.edu/hours/open-now"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.989301,
+      "lng": -76.936215
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27432%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "van-munching-hall",
+    "answer": "Van Munching Hall",
+    "aliases": [
+      "Van Munching",
+      "VMH",
+      "Smith School Building",
+      "Smith School of Business"
+    ],
+    "category": "Academics",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "A bottle of Heineken christened me when I opened in 1993.",
+        "sourceUrl": "https://www.rhsmith.umd.edu/about/reimagining-van-munching-hall"
+      },
+      {
+        "text": "My namesake was a 1950 alumnus whose company imported Heineken and Amstel Light.",
+        "sourceUrl": "https://networth.rhsmith.umd.edu/ms-business-analytics/campus-info"
+      },
+      {
+        "text": "Real-time stock tickers are part of my learning environment.",
+        "sourceUrl": "https://www.rhsmith.umd.edu/about/reimagining-van-munching-hall"
+      },
+      {
+        "text": "Rudy's is my campus cafe.",
+        "sourceUrl": "https://www.dining.umd.edu/hours/open-now"
+      },
+      {
+        "text": "I house the Robert H. Smith School of Business at 7621 Mowatt Lane.",
+        "sourceUrl": "https://networth.rhsmith.umd.edu/ms-business-analytics/campus-info"
+      }
+    ],
+    "fact": "The business school moved here from Tydings Hall.",
+    "sources": [
+      "https://www.rhsmith.umd.edu/about/reimagining-van-munching-hall",
+      "https://networth.rhsmith.umd.edu/ms-business-analytics/campus-info",
+      "https://www.dining.umd.edu/hours/open-now"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.983074,
+      "lng": -76.94739
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27039%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "edward-st-john",
+    "answer": "Edward St. John Learning and Teaching Center",
+    "aliases": [
+      "ESJ",
+      "Edward St John",
+      "Edward St John Learning and Teaching Center",
+      "St John Center"
+    ],
+    "category": "Academics",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My namesake graduated in 1961 and became a developer and philanthropist.",
+        "sourceUrl": "https://www.youtube.com/watch?v=0S4a5lvf86w"
+      },
+      {
+        "text": "My dedication took place on May 11, 2017.",
+        "sourceUrl": "https://www.youtube.com/watch?v=0S4a5lvf86w"
+      },
+      {
+        "text": "My teaching spaces include nine labs as well as twelve classrooms.",
+        "sourceUrl": "https://www.youtube.com/watch?v=0S4a5lvf86w"
+      },
+      {
+        "text": "You can refuel at Food for Thought or the Engage shop inside me.",
+        "sourceUrl": "https://www.dining.umd.edu/hours/open-now"
+      },
+      {
+        "text": "My three-letter nickname is ESJ, and learning and teaching are both in my name.",
+        "sourceUrl": "https://www.youtube.com/watch?v=0S4a5lvf86w"
+      }
+    ],
+    "fact": "The dedication announcement described 1,500 seats in a space designed for collaborative learning.",
+    "sources": [
+      "https://www.youtube.com/watch?v=0S4a5lvf86w",
+      "https://www.dining.umd.edu/hours/open-now"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.987068,
+      "lng": -76.941735
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27226%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "yahentamitsi",
+    "answer": "Yahentamitsi Dining Hall",
+    "aliases": ["Yahentamitsi", "The Y", "YDH", "Yahentamitsi Hall"],
+    "category": "Dining",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My exterior Heritage Walk tells a visual timeline of Piscataway history.",
+        "sourceUrl": "https://universityhonors.umd.edu/heritage-community/"
+      },
+      {
+        "text": "I was dedicated in November 2022 as the first campus building honoring Maryland's Native American heritage.",
+        "sourceUrl": "https://today.umd.edu/umd-honors-piscataway-heritage-at-yahentamitsi-dining-hall-dedication"
+      },
+      {
+        "text": "My Heritage Community neighbors include Pyon-Chen and Johnson-Whittle halls.",
+        "sourceUrl": "https://today.umd.edu/a-new-recipe-for-success"
+      },
+      {
+        "text": "My name comes from the Piscataway language and means a place to go and eat.",
+        "sourceUrl": "https://universityhonors.umd.edu/heritage-community/"
+      },
+      {
+        "text": "Hungry Terps affectionately shorten this dining hall's name to the Y.",
+        "sourceUrl": "https://universityhonors.umd.edu/heritage-community/"
+      }
+    ],
+    "fact": "Piscataway elders and tribal citizens worked with the university community to develop the name.",
+    "sources": [
+      "https://universityhonors.umd.edu/heritage-community/",
+      "https://today.umd.edu/umd-honors-piscataway-heritage-at-yahentamitsi-dining-hall-dedication",
+      "https://today.umd.edu/a-new-recipe-for-success"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.991067,
+      "lng": -76.944589
+    },
+    "coordinateSource": "https://www.openstreetmap.org/way/981881553"
+  },
+  {
+    "id": "south-campus-dining",
+    "answer": "South Campus Dining Hall",
+    "aliases": [
+      "South Campus Diner",
+      "South Diner",
+      "South Campus Dining",
+      "South Dining Hall"
+    ],
+    "category": "Dining",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "Nyumburu moved into my building in 1977 before finding its present home.",
+        "sourceUrl": "https://terp.umd.edu/freedom-house-at-50"
+      },
+      {
+        "text": "I debuted in 1974, decades before the next newly built campus dining hall.",
+        "sourceUrl": "https://today.umd.edu/a-new-recipe-for-success"
+      },
+      {
+        "text": "The Campus Pantry occupies my ground floor at 7093 Preinkert Drive.",
+        "sourceUrl": "https://dining.umd.edu/md-community/campus-pantry"
+      },
+      {
+        "text": "My Purple Zone serves food prepared by the specialized kitchen at 251 North.",
+        "sourceUrl": "https://dining.umd.edu/dining-plans/faqs"
+      },
+      {
+        "text": "I am the Anytime Dining hall serving the South Hill Community.",
+        "sourceUrl": "https://www.dining.umd.edu/hours/open-now"
+      }
+    ],
+    "fact": "Dining Services' main office is in room 1109 of this building.",
+    "sources": [
+      "https://terp.umd.edu/freedom-house-at-50",
+      "https://today.umd.edu/a-new-recipe-for-success",
+      "https://dining.umd.edu/md-community/campus-pantry",
+      "https://dining.umd.edu/dining-plans/faqs",
+      "https://www.dining.umd.edu/hours/open-now",
+      "https://dining.umd.edu/our-values"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.983051,
+      "lng": -76.943692
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27026%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "251-north",
+    "answer": "251 North Dining Hall",
+    "aliases": [
+      "251 North",
+      "251",
+      "Denton Dining Hall",
+      "Denton Area Dining Hall",
+      "North 251"
+    ],
+    "category": "Dining",
+    "difficulty": "hard",
+    "historyRelated": false,
+    "clues": [
+      {
+        "text": "A specialized kitchen here also prepares food for another dining hall's Purple Zone.",
+        "sourceUrl": "https://dining.umd.edu/dining-plans/faqs"
+      },
+      {
+        "text": "Purple chef jackets identify cooks who have extra allergy training.",
+        "sourceUrl": "https://dining.umd.edu/dining-plans/faqs"
+      },
+      {
+        "text": "My Purple Zone is certified free of the eight most common allergens and gluten.",
+        "sourceUrl": "https://dining.umd.edu/dining-plans/faqs"
+      },
+      {
+        "text": "I am the Anytime Dining location in the Denton Community.",
+        "sourceUrl": "https://dining.umd.edu/sites/default/files/2025-01/Resident%20Student%20Dining%20Quick%20Guide_spring%202025.pdf"
+      },
+      {
+        "text": "My name combines a three-digit number with the opposite of south.",
+        "sourceUrl": "https://www.dining.umd.edu/hours/open-now"
+      }
+    ],
+    "fact": "The official campus map also calls this building Denton Area Dining Hall, building 251.",
+    "sources": [
+      "https://dining.umd.edu/dining-plans/faqs",
+      "https://dining.umd.edu/sites/default/files/2025-01/Resident%20Student%20Dining%20Quick%20Guide_spring%202025.pdf",
+      "https://www.dining.umd.edu/hours/open-now",
+      "https://transportation.umd.edu/sites/default/files/2026-09/Campus-parking-map.pdf"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.992742,
+      "lng": -76.949623
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27251%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "testudo-mckeldin",
+    "answer": "Testudo Statue at McKeldin Library",
+    "aliases": [
+      "Testudo",
+      "Testudo Statue",
+      "McKeldin Testudo",
+      "Testudo at McKeldin",
+      "Testudo Statue at McKeldin"
+    ],
+    "category": "Landmarks",
+    "difficulty": "easy",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "I was dedicated in 1933.",
+        "sourceUrl": "https://umd.edu/about/landmarks"
+      },
+      {
+        "text": "During finals, offerings have included poems and even furniture.",
+        "sourceUrl": "https://umd.edu/about/landmarks"
+      },
+      {
+        "text": "My polished nose reflects a campus good-luck tradition.",
+        "sourceUrl": "https://umd.edu/about/history"
+      },
+      {
+        "text": "I am a bronze likeness of Maryland's diamondback terrapin mascot.",
+        "sourceUrl": "https://umd.edu/about/landmarks"
+      },
+      {
+        "text": "Find this particular mascot statue overlooking the Mall in front of McKeldin Library.",
+        "sourceUrl": "https://umd.edu/about/landmarks"
+      }
+    ],
+    "fact": "The finals-time offering custom began in the early 1990s.",
+    "sources": [
+      "https://umd.edu/about/landmarks",
+      "https://umd.edu/about/history"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.985971,
+      "lng": -76.944569
+    },
+    "coordinateSource": "https://www.openstreetmap.org/node/259042342"
+  },
+  {
+    "id": "fraternity-row",
+    "answer": "Fraternity Row",
+    "aliases": ["The Row", "Frat Row", "UMD Fraternity Row"],
+    "category": "Student life",
+    "difficulty": "hard",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My earliest residents moved in during the 1954 school year.",
+        "sourceUrl": "https://umdarchives.wordpress.com/2016/07/06/umd123-14/"
+      },
+      {
+        "text": "Despite my gendered name, I included both fraternities and sororities from the beginning.",
+        "sourceUrl": "https://umdarchives.wordpress.com/2016/07/06/umd123-14/"
+      },
+      {
+        "text": "House 1 and House 2 were built in 1958, later than my first ten houses.",
+        "sourceUrl": "https://umdarchives.wordpress.com/2016/07/06/umd123-14/"
+      },
+      {
+        "text": "University Archives counts fourteen chapter houses here.",
+        "sourceUrl": "https://umdarchives.wordpress.com/2016/07/06/umd123-14/"
+      },
+      {
+        "text": "I am the campus housing area whose name puts Greek-letter organizations in a row.",
+        "sourceUrl": "https://umdarchives.wordpress.com/2016/07/06/umd123-14/"
+      }
+    ],
+    "fact": "Before this development, Greek houses were scattered across campus and nearby College Park neighborhoods.",
+    "sources": ["https://umdarchives.wordpress.com/2016/07/06/umd123-14/"],
+    "enabled": true,
+    "point": {
+      "lat": 38.983961,
+      "lng": -76.93602
+    },
+    "coordinateSource": "https://www.openstreetmap.org/way/6122062"
+  },
+  {
+    "id": "mowatt-lane-garage",
+    "answer": "Mowatt Lane Garage",
+    "aliases": [
+      "Mowatt Garage",
+      "Mowatt Lane Parking Garage",
+      "Mowatt Parking Garage"
+    ],
+    "category": "Transportation",
+    "difficulty": "hard",
+    "historyRelated": false,
+    "clues": [
+      {
+        "text": "Route 141 to Gaithersburg Park and Ride has a campus stop beside me.",
+        "sourceUrl": "https://transportation.umd.edu/sites/default/files/2025-08/141_G-P%26R.pdf"
+      },
+      {
+        "text": "I serve visitors alongside registered faculty, staff and resident students.",
+        "sourceUrl": "https://transportation.umd.edu/sites/default/files/2025-09/parking_regulations.pdf"
+      },
+      {
+        "text": "Accessibility and Disability Service recommends me as the nearest visitor parking for Caroline Hall.",
+        "sourceUrl": "https://ads.umd.edu/about-us/directions-parking"
+      },
+      {
+        "text": "My neighbors include Van Munching Hall, South Campus Commons and South Hill.",
+        "sourceUrl": "https://transportation.umd.edu/sites/default/files/2025-09/parking_regulations.pdf"
+      },
+      {
+        "text": "I am the parking garage at 7591 Mowatt Lane.",
+        "sourceUrl": "https://ads.umd.edu/about-us/directions-parking"
+      }
+    ],
+    "fact": "Visitor parking is offered on the garage's first floor and in an adjacent surface lot.",
+    "sources": [
+      "https://transportation.umd.edu/sites/default/files/2025-08/141_G-P%26R.pdf",
+      "https://transportation.umd.edu/sites/default/files/2025-09/parking_regulations.pdf",
+      "https://ads.umd.edu/about-us/directions-parking"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.98184,
+      "lng": -76.94558
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27404%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "washington-quad",
+    "answer": "Washington Quad",
+    "aliases": ["Washington Quadrangle", "The Washington Quad"],
+    "category": "Outdoor spaces",
+    "difficulty": "hard",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "A spring 2008 transformation gave me a park-like setting.",
+        "sourceUrl": "https://sustainability.umd.edu/topics/water-initiatives"
+      },
+      {
+        "text": "I received the campus's first stormwater irrigation system.",
+        "sourceUrl": "https://sustainability.umd.edu/topics/water-initiatives"
+      },
+      {
+        "text": "A 10,000-gallon cistern collects runoff from the roofs around me.",
+        "sourceUrl": "https://sustainability.umd.edu/topics/water-initiatives"
+      },
+      {
+        "text": "Six South Hill residence halls surround me, including Baltimore, Harford and Howard.",
+        "sourceUrl": "https://sustainability.umd.edu/topics/water-initiatives"
+      },
+      {
+        "text": "I am the South Hill quadrangle sharing a name with one of those halls—and the first U.S. president.",
+        "sourceUrl": "https://sustainability.umd.edu/topics/water-initiatives"
+      }
+    ],
+    "fact": "The renovation replaced about 30 percent of the concrete and asphalt with plants and shrubs.",
+    "sources": ["https://sustainability.umd.edu/topics/water-initiatives"],
+    "enabled": true,
+    "point": {
+      "lat": 38.982214,
+      "lng": -76.941484
+    },
+    "coordinateSource": "https://www.openstreetmap.org/way/487549479"
+  },
+  {
+    "id": "college-park-metro",
+    "locationId": "p20",
+    "answer": "College Park–University of Maryland Metro Station",
+    "aliases": [
+      "College Park Metro",
+      "College Park Metro Station",
+      "College Park U of Md",
+      "College Park UMD Metro",
+      "College Park University of Maryland Station",
+      "College Park Station"
+    ],
+    "category": "Transportation",
+    "difficulty": "medium",
+    "historyRelated": false,
+    "clues": [
+      {
+        "text": "My west-side street access is by a post office; the east side has a Kiss and Ride.",
+        "sourceUrl": "https://www.wmata.com/ridertools/station/college-park-u-of-md/info/station-view"
+      },
+      {
+        "text": "Passengers board from a center platform here.",
+        "sourceUrl": "https://www.wmata.com/ridertools/station/college-park-u-of-md/info/station-view"
+      },
+      {
+        "text": "A nearby MARC station offers another rail connection.",
+        "sourceUrl": "https://www.wmata.com/content/dam/wmata-com/maps/Rail%20Station%20Vicinity%20Maps/College%20Park-U%20of%20MD_vicinity-map.pdf"
+      },
+      {
+        "text": "Shuttle-UM route 104 connects here with Regents Drive Garage.",
+        "sourceUrl": "https://www.wmata.com/content/dam/wmata-com/maps/Rail%20Station%20Vicinity%20Maps/College%20Park-U%20of%20MD_vicinity-map.pdf"
+      },
+      {
+        "text": "I am the Metro station whose name pairs College Park with the University of Maryland.",
+        "sourceUrl": "https://www.wmata.com/ridertools/station/college-park-u-of-md/info/station-view"
+      }
+    ],
+    "fact": "WMATA lists the station at 4101 River Road, southeast of the main campus.",
+    "sources": [
+      "https://www.wmata.com/ridertools/station/college-park-u-of-md/info/station-view",
+      "https://www.wmata.com/content/dam/wmata-com/maps/Rail%20Station%20Vicinity%20Maps/College%20Park-U%20of%20MD_vicinity-map.pdf",
+      "https://www.wmata.com/about/board/meetings/board-pdfs/upload/8A-CPPRE-College-Park-PH-Staff-Report-FINALIZED.pdf"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.9784587,
+      "lng": -76.9282678
+    },
+    "coordinateSource": "https://www.openstreetmap.org/node/738189344"
+  },
+  {
+    "id": "maryland-dairy",
+    "answer": "Maryland Dairy",
+    "aliases": ["The Dairy", "UMD Dairy", "Maryland Dairy Ice Cream"],
+    "category": "Dining",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My 1924 beginnings included a laboratory and salesroom for butter and cheese.",
+        "sourceUrl": "https://terp.umd.edu/still-cool-100-years-later"
+      },
+      {
+        "text": "Professor Wendell Arbuckle, known as Mr. Ice Cream, led an era of adventurous flavors.",
+        "sourceUrl": "https://terp.umd.edu/still-cool-100-years-later"
+      },
+      {
+        "text": "My former home was Turner Hall along Baltimore Avenue.",
+        "sourceUrl": "https://umdarchives.wordpress.com/2016/05/25/umd123-92/"
+      },
+      {
+        "text": "Find my counter in Stamp's Baltimore Room.",
+        "sourceUrl": "https://www.dining.umd.edu/hours/open-now"
+      },
+      {
+        "text": "I am the campus ice cream shop serving scoops, sundaes and milkshakes.",
+        "sourceUrl": "https://cvs.umd.edu/visit/dining-maryland"
+      }
+    ],
+    "fact": "Arbuckle experimented with flavors as surprising as asparagus, green beans and even grass.",
+    "sources": [
+      "https://terp.umd.edu/still-cool-100-years-later",
+      "https://umdarchives.wordpress.com/2016/05/25/umd123-92/",
+      "https://www.dining.umd.edu/hours/open-now",
+      "https://cvs.umd.edu/visit/dining-maryland"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.988429,
+      "lng": -76.944646
+    },
+    "coordinateSource": "https://www.openstreetmap.org/node/6532410078"
+  },
+  {
+    "id": "nyumburu",
+    "locationId": "p07",
+    "answer": "Nyumburu Cultural Center",
+    "aliases": ["Nyumburu", "Freedom House", "Nyumburu Center"],
+    "category": "Culture",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My first 1971 home was a World War II-era Army surplus building in the gulch.",
+        "sourceUrl": "https://terp.umd.edu/freedom-house-at-50"
+      },
+      {
+        "text": "I moved into my present Campus Drive home in 1996.",
+        "sourceUrl": "https://terp.umd.edu/freedom-house-at-50"
+      },
+      {
+        "text": "My offerings have included academic courses in blues, jazz and creative writing.",
+        "sourceUrl": "https://nyumburu.umd.edu/about-us"
+      },
+      {
+        "text": "I am a campus center for Black social, cultural and intellectual interaction.",
+        "sourceUrl": "https://nyumburu.umd.edu/about-us"
+      },
+      {
+        "text": "My name blends Swahili words for house and freedom: nyumba and uhuru.",
+        "sourceUrl": "https://nyumburu.umd.edu/about-us"
+      }
+    ],
+    "fact": "The center's name means freedom house.",
+    "sources": [
+      "https://terp.umd.edu/freedom-house-at-50",
+      "https://nyumburu.umd.edu/about-us"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.98816,
+      "lng": -76.943891
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27232%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "stamp-gallery",
+    "answer": "Stamp Gallery",
+    "aliases": [
+      "Adele H Stamp Gallery",
+      "Adele H. Stamp Gallery",
+      "The Stamp Gallery",
+      "Stamp Art Gallery"
+    ],
+    "category": "Arts",
+    "difficulty": "hard",
+    "historyRelated": false,
+    "clues": [
+      {
+        "text": "Experimentation and attention to process are central to my mission.",
+        "sourceUrl": "https://stamp.umd.edu/visit/explore_our_spaces/stamp_gallery"
+      },
+      {
+        "text": "I provide a laboratory for emerging artists and curators.",
+        "sourceUrl": "https://stamp.umd.edu/visit/explore_our_spaces/stamp_gallery"
+      },
+      {
+        "text": "I emphasize contemporary work by regional emerging and midcareer artists.",
+        "sourceUrl": "https://stamp.umd.edu/visit/explore_our_spaces/stamp_gallery"
+      },
+      {
+        "text": "My exhibitions encourage dialogue about community and social issues.",
+        "sourceUrl": "https://stamp.umd.edu/visit/explore_our_spaces/stamp_gallery"
+      },
+      {
+        "text": "Find this art gallery in room 1220 on the first floor of Stamp Student Union.",
+        "sourceUrl": "https://stamp.umd.edu/visit/explore_our_spaces/stamp_gallery"
+      }
+    ],
+    "fact": "The gallery treats art encounters as a form of experiential learning outside the classroom.",
+    "sources": ["https://stamp.umd.edu/visit/explore_our_spaces/stamp_gallery"],
+    "enabled": true,
+    "point": {
+      "lat": 38.988169,
+      "lng": -76.944692
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27163%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "union-lane-garage",
+    "answer": "Union Lane Garage",
+    "aliases": ["Union Garage", "Union Lane Parking Garage", "Stamp Garage"],
+    "category": "Transportation",
+    "difficulty": "hard",
+    "historyRelated": false,
+    "clues": [
+      {
+        "text": "My vehicle entrance is on Fieldhouse Drive, despite the street in my name.",
+        "sourceUrl": "https://msac.umd.edu/parking"
+      },
+      {
+        "text": "My top level includes electric-vehicle charging and accessible spaces.",
+        "sourceUrl": "https://health.umd.edu/your-visit/hours-and-location"
+      },
+      {
+        "text": "Pay stations stand near my pedestrian entrances and exits.",
+        "sourceUrl": "https://stamp.umd.edu/visit/parking_information"
+      },
+      {
+        "text": "I sit between Stamp Student Union and Cole Field House.",
+        "sourceUrl": "https://transportation.umd.edu/sites/default/files/2025-09/parking_regulations.pdf"
+      },
+      {
+        "text": "I am the parking garage at 4170 Union Lane.",
+        "sourceUrl": "https://fellercenter.umd.edu/directions/union"
+      }
+    ],
+    "fact": "Stamp's visitor parking directions describe this garage as their first parking option.",
+    "sources": [
+      "https://msac.umd.edu/parking",
+      "https://health.umd.edu/your-visit/hours-and-location",
+      "https://stamp.umd.edu/visit/parking_information",
+      "https://transportation.umd.edu/sites/default/files/2025-09/parking_regulations.pdf",
+      "https://fellercenter.umd.edu/directions/union"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.988566,
+      "lng": -76.945824
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27179%27&outFields=*&outSR=4326&f=pjson"
+  },
+  {
+    "id": "college-park-marriott",
+    "locationId": "p38",
+    "answer": "College Park Marriott Hotel and Conference Center",
+    "aliases": [
+      "College Park Marriott",
+      "Marriott",
+      "Marriott Hotel and Conference Center",
+      "College Park Marriott Hotel & Conference Center",
+      "UMGC Marriott"
+    ],
+    "category": "Campus neighbors",
+    "difficulty": "hard",
+    "historyRelated": false,
+    "clues": [
+      {
+        "text": "I have earned LEED Platinum certification for sustainable design.",
+        "sourceUrl": "https://www.marriott.com/en-us/hotels/wasum-college-park-marriott-hotel-and-conference-center/overview/"
+      },
+      {
+        "text": "My event spaces include an art gallery and the Chesapeake Ballroom.",
+        "sourceUrl": "https://www.marriott.com/hotels/event-planning/business-meeting/wasum-college-park-marriott-hotel-and-conference-center/"
+      },
+      {
+        "text": "My restaurant The Common serves American food.",
+        "sourceUrl": "https://www.marriott.com/en-us/hotels/wasum-college-park-marriott-hotel-and-conference-center/dining/"
+      },
+      {
+        "text": "I am on the University of Maryland Global Campus in Hyattsville, near UMD.",
+        "sourceUrl": "https://www.marriott.com/en-us/hotels/wasum-college-park-marriott-hotel-and-conference-center/overview/"
+      },
+      {
+        "text": "I am the Marriott hotel and conference center at 3501 University Boulevard East.",
+        "sourceUrl": "https://www.marriott.com/en-us/hotels/wasum-college-park-marriott-hotel-and-conference-center/dining/"
+      }
+    ],
+    "fact": "The property combines guest rooms with more than 40,000 square feet of event space.",
+    "sources": [
+      "https://www.marriott.com/en-us/hotels/wasum-college-park-marriott-hotel-and-conference-center/overview/",
+      "https://www.marriott.com/hotels/event-planning/business-meeting/wasum-college-park-marriott-hotel-and-conference-center/",
+      "https://www.marriott.com/en-us/hotels/wasum-college-park-marriott-hotel-and-conference-center/dining/"
+    ],
+    "enabled": true,
+    "point": {
+      "lat": 38.986058,
+      "lng": -76.953895
+    },
+    "coordinateSource": "https://mdgeodata.md.gov/imap/rest/services/Structure/MD_CampusFacilities/FeatureServer/2/query?where=BUILDINGID%3D%27345%27&outFields=*&outSR=4326&f=pjson"
+  }
+]
