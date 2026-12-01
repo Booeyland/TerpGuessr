@@ -55,6 +55,11 @@ export default function Admin({
   const [confirmReset, setConfirmReset] = useState(false);
   const [preview, setPreview] = useState<CampusLocation | null>(null);
   const importer = useRef<HTMLInputElement>(null);
+  function patchEdit(changes: Partial<CampusLocation>) {
+    // Image optimization may finish while another field or the pin changes.
+    // Merge into the latest draft rather than overwriting the completed upload.
+    setEdit((current) => (current ? { ...current, ...changes } : current));
+  }
   function save(next: CampusLocation[]) {
     setError("");
     try {
@@ -296,9 +301,7 @@ export default function Admin({
                     <input
                       required
                       value={edit.name}
-                      onChange={(e) =>
-                        setEdit({ ...edit, name: e.target.value })
-                      }
+                      onChange={(e) => patchEdit({ name: e.target.value })}
                     />
                   </label>
                   <div className="form-row">
@@ -307,8 +310,7 @@ export default function Admin({
                       <select
                         value={edit.difficulty}
                         onChange={(e) =>
-                          setEdit({
-                            ...edit,
+                          patchEdit({
                             difficulty: e.target
                               .value as CampusLocation["difficulty"],
                           })
@@ -324,8 +326,7 @@ export default function Admin({
                       <select
                         value={edit.category}
                         onChange={(e) =>
-                          setEdit({
-                            ...edit,
+                          patchEdit({
                             category: e.target
                               .value as CampusLocation["category"],
                           })
@@ -343,7 +344,7 @@ export default function Admin({
                       required
                       value={edit.description}
                       onChange={(e) =>
-                        setEdit({ ...edit, description: e.target.value })
+                        patchEdit({ description: e.target.value })
                       }
                     />
                   </label>
@@ -354,7 +355,7 @@ export default function Admin({
                         required
                         value={edit.photographer}
                         onChange={(e) =>
-                          setEdit({ ...edit, photographer: e.target.value })
+                          patchEdit({ photographer: e.target.value })
                         }
                       />
                     </label>
@@ -363,9 +364,7 @@ export default function Admin({
                       <input
                         required
                         value={edit.license}
-                        onChange={(e) =>
-                          setEdit({ ...edit, license: e.target.value })
-                        }
+                        onChange={(e) => patchEdit({ license: e.target.value })}
                       />
                     </label>
                   </div>
@@ -373,9 +372,7 @@ export default function Admin({
                     <input
                       type="checkbox"
                       checked={edit.enabled}
-                      onChange={(e) =>
-                        setEdit({ ...edit, enabled: e.target.checked })
-                      }
+                      onChange={(e) => patchEdit({ enabled: e.target.checked })}
                     />
                     Enabled for gameplay
                   </label>
@@ -384,8 +381,7 @@ export default function Admin({
                       type="checkbox"
                       checked={hasCameraPosition(edit)}
                       onChange={(e) =>
-                        setEdit({
-                          ...edit,
+                        patchEdit({
                           cameraStatus: e.target.checked
                             ? "owner-confirmed"
                             : "needs-review",
@@ -410,7 +406,7 @@ export default function Admin({
                     <CampusMap
                       guess={edit}
                       onPlace={(p: Point) =>
-                        setEdit({ ...edit, ...p, cameraStatus: "needs-review" })
+                        patchEdit({ ...p, cameraStatus: "needs-review" })
                       }
                     />
                   </div>
@@ -423,8 +419,7 @@ export default function Admin({
                         step="any"
                         value={edit.lat}
                         onChange={(e) =>
-                          setEdit({
-                            ...edit,
+                          patchEdit({
                             lat: Number(e.target.value),
                             cameraStatus: "needs-review",
                           })
@@ -439,8 +434,7 @@ export default function Admin({
                         step="any"
                         value={edit.lng}
                         onChange={(e) =>
-                          setEdit({
-                            ...edit,
+                          patchEdit({
                             lng: Number(e.target.value),
                             cameraStatus: "needs-review",
                           })
@@ -454,7 +448,7 @@ export default function Admin({
                       value={edit.cameraDescription || ""}
                       placeholder="e.g. On the east path, facing the fountain"
                       onChange={(e) =>
-                        setEdit({ ...edit, cameraDescription: e.target.value })
+                        patchEdit({ cameraDescription: e.target.value })
                       }
                     />
                   </label>
@@ -477,7 +471,7 @@ export default function Admin({
                       required
                       value={edit.coordinateSource}
                       onChange={(e) =>
-                        setEdit({ ...edit, coordinateSource: e.target.value })
+                        patchEdit({ coordinateSource: e.target.value })
                       }
                     />
                   </label>
@@ -487,10 +481,7 @@ export default function Admin({
                       type="url"
                       value={edit.sourceUrl || ""}
                       onChange={(e) =>
-                        setEdit({
-                          ...edit,
-                          sourceUrl: e.target.value || undefined,
-                        })
+                        patchEdit({ sourceUrl: e.target.value || undefined })
                       }
                     />
                   </label>
@@ -500,10 +491,7 @@ export default function Admin({
                       type="url"
                       value={edit.licenseUrl || ""}
                       onChange={(e) =>
-                        setEdit({
-                          ...edit,
-                          licenseUrl: e.target.value || undefined,
-                        })
+                        patchEdit({ licenseUrl: e.target.value || undefined })
                       }
                     />
                   </label>

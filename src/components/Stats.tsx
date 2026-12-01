@@ -18,7 +18,10 @@ export default function Stats({
           <br />
           with every round.
         </h1>
-        <span>Personal stats, saved on this device and backed up to your player profile.</span>
+        <span>
+          Personal stats, saved on this device and backed up to your player
+          profile.
+        </span>
       </div>
       <h2 className="stats-game-label">TerpGuessr</h2>
       <div className="stat-grid">

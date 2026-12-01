@@ -149,7 +149,7 @@ test("classic loop, draggable marker, photo controls, sharing, persistence and h
       .or(page.getByText("Copy your results", { exact: true })),
   ).toBeVisible();
   await page.reload();
-  await page.getByRole("button", { name: "My stats", exact: true }).click();
+  await page.getByRole("button", { name: "Profile", exact: true }).click();
   await expect(page.getByText("UNLOCKED", { exact: true })).toBeVisible();
   await expect(page.locator("tbody tr")).toHaveCount(1);
   expect(errors).toEqual([]);
@@ -184,8 +184,8 @@ test("daily is consistent across browsers and practice does not duplicate scores
   );
   expect(s.games).toHaveLength(1);
   expect(s.streak).toBe(1);
-  // The homepage offers one message covering today's dailies.
-  await page.goto("/");
+  // The centralized daily screen shares the normalized three-game progress.
+  await page.goto("/#daily");
   await page.evaluate(() => {
     const w = window as unknown as { shared?: ShareData };
     Object.defineProperty(navigator, "share", {
@@ -195,13 +195,13 @@ test("daily is consistent across browsers and practice does not duplicate scores
       },
     });
   });
-  await page.getByRole("button", { name: "Share today's results" }).click();
+  await page.getByRole("button", { name: "Share daily results" }).click();
   const shared = await page.evaluate(
     () => (window as unknown as { shared?: ShareData }).shared?.text || "",
   );
-  expect(shared).toContain("UMD campus dailies #");
-  expect(shared).toMatch(/📍 TerpGuessr [🟩🟨🟧🟥]{5}/u);
-  expect(shared).not.toContain("Detective");
+  expect(shared).toContain("Daily Terp Challenge #");
+  expect(shared).toMatch(/TerpGuessr: [\d,]+\/1,000/u);
+  expect(shared).toContain("Campus Detective: Not played");
 });
 test("speed run expiry submits zero without a pin, latest placed pin is used", async ({
   page,

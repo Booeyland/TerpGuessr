@@ -12,39 +12,55 @@ import type { CampusLocation, Mode, Point, RoundResult } from "../types";
 import { feedback, formatDistance, makeResult, modeInfo } from "../logic";
 import Photo from "./Photo";
 import CampusMap from "./CampusMap";
+import { track } from "../platform/analytics";
+export interface PhotoProgress {
+  index: number;
+  rounds: RoundResult[];
+  guess: Point | null;
+  revealed: boolean;
+  remaining: number;
+  deadlineAt?: number;
+}
 export default function Game({
   locations,
   mode,
   onFinish,
   onExit,
+  initial,
+  onProgress,
+  sessionId,
 }: {
   locations: CampusLocation[];
   mode: Mode;
   onFinish: (r: RoundResult[]) => void;
   onExit: () => void;
+  initial?: PhotoProgress;
+  onProgress?: (p: PhotoProgress) => void;
+  sessionId?: string;
 }) {
-  const [index, setIndex] = useState(0);
-  const [rounds, setRounds] = useState<RoundResult[]>([]);
-  const [guess, setGuess] = useState<Point | null>(null);
-  const [revealed, setRevealed] = useState(false);
-  const [remaining, setRemaining] = useState(15);
+  const [index, setIndex] = useState(initial?.index || 0);
+  const [rounds, setRounds] = useState<RoundResult[]>(initial?.rounds || []);
+  const [guess, setGuess] = useState<Point | null>(initial?.guess || null);
+  const [revealed, setRevealed] = useState(initial?.revealed || false);
+  const [remaining, setRemaining] = useState(initial?.remaining ?? 15);
   const [mapOpen, setMapOpen] = useState(true);
   const [expanded, setExpanded] = useState(false);
   const [exitPrompt, setExitPrompt] = useState(false);
-  const deadline = useRef(performance.now() + 15000);
-  const committed = useRef(false);
+  const deadline = useRef(initial?.deadlineAt || Date.now() + 15000);
+  const committed = useRef(initial?.revealed || false);
   const current = locations[index];
   const total = rounds.reduce((a, r) => a + r.score, 0);
-  const [ready, setReady] = useState(false);
+  const [loadedImage, setLoadedImage] = useState("");
+  const ready = loadedImage === current.image;
   const [mapReady, setMapReady] = useState(false);
-  const startedRound = useRef(-1);
+  const startedRound = useRef(initial?.deadlineAt ? initial.index : -1);
   const result = rounds.at(-1);
   const revealResults = revealed && result ? [result] : undefined;
   useEffect(() => {
-    setReady(false);
+    setLoadedImage("");
     const img = new Image();
-    img.onload = () => setReady(true);
-    img.onerror = () => setReady(true);
+    img.onload = () => setLoadedImage(current.image);
+    img.onerror = () => setLoadedImage(current.image);
     img.src = current.image;
     return () => {
       img.onload = null;
@@ -58,6 +74,16 @@ export default function Game({
     setRevealed(true);
     setMapOpen(true);
     setExpanded(false);
+    track(
+      "round_completed",
+      {
+        game: "terpguessr",
+        mode,
+        score: makeResult(current, guess).score,
+        rounds_completed: index + 1,
+      },
+      `round:${sessionId}:${index}`,
+    );
   }, [current, guess]);
   const submitRef = useRef(submit);
   submitRef.current = submit;
@@ -66,19 +92,29 @@ export default function Game({
     if (startedRound.current !== index) {
       if (!mapReady) return;
       startedRound.current = index;
-      deadline.current = performance.now() + 15000;
+      deadline.current = Date.now() + 15000;
       setRemaining(15);
     }
     const timer = setInterval(() => {
-      const s = Math.max(
-        0,
-        Math.ceil((deadline.current - performance.now()) / 1000),
-      );
+      const s = Math.max(0, Math.ceil((deadline.current - Date.now()) / 1000));
       setRemaining(s);
       if (s === 0) submitRef.current();
     }, 100);
     return () => clearInterval(timer);
   }, [mode, revealed, ready, mapReady, index]);
+  useEffect(() => {
+    onProgress?.({
+      index,
+      rounds,
+      guess,
+      revealed,
+      remaining,
+      deadlineAt:
+        mode === "speed" && startedRound.current === index
+          ? deadline.current
+          : undefined,
+    });
+  }, [index, rounds, guess, revealed, mapReady, onProgress]);
   function next() {
     if (
       (mode !== "unlimited" && index === 4) ||

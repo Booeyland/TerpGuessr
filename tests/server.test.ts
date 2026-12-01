@@ -285,6 +285,13 @@ describe("Campus Detective scores", () => {
       },
     });
     expect(ok.data).toMatchObject({ accepted: true, score: 4000 });
+    for (const board of ["cd-daily", "cd-week", "cd-best"]) {
+      const result = await call("leaderboard", {
+        method: "GET",
+        query: "?board=" + board,
+      });
+      expect(result.data.verified).toBe(false);
+    }
     const other = bundledMysteries.find(
       (m) => m.id !== mystery.id && m.enabled,
     )!;

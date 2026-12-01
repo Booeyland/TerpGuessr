@@ -1,6 +1,6 @@
-# TerpGuessr + Campus Detective + Testudo Clicker
+# Terp Arcade
 
-Three campus games for University of Maryland, College Park: photo geography, a five-clue location detective game, and an incremental idle game about leaving offerings for Testudo. Players pick a name on their first visit; their stats stay in the browser, back up to their player profile, and appear on shared leaderboards. Independent student project; not affiliated with or endorsed by the university.
+An independent UMD gaming platform with a daily trio, seeded friend matches, shareable result cards, and three campus games: photo geography, a five-clue location detective game, and an incremental idle game about leaving offerings for Testudo. Players pick a name on their first visit; their stats stay in the browser, back up to their player profile, and appear on shared leaderboards. Independent student project; not affiliated with or endorsed by the university.
 
 ## Run locally
 
@@ -13,7 +13,7 @@ npm run dev
 
 Open the printed address, normally **http://127.0.0.1:5173**. No API keys or accounts are required locally: `npm run dev` also serves the leaderboard API from memory (it resets when the server restarts). To use a real database locally, copy `.env.example` to `.env.local` and fill in your Upstash credentials. Browser storage is tied to the origin: `localhost`, `127.0.0.1`, and a deployed domain have separate stats and photo collections.
 
-The homepage is the shared game hub. Use `/#terpguessr` for the original photo-game lobby, `/#detective` for Campus Detective, `/#clicker` for Testudo Clicker, `/#leaderboard` for leaderboards, `/#stats` for every game's scores and achievements, and `/#settings` for the player profile and animation preference. Existing TerpGuessr scores and custom photographs keep their original storage keys.
+The homepage is the Terp Arcade game hub. Use `/#daily` for the Daily Terp Challenge, `/#achievements` for all milestones, `/#profile` for saved results, calendar, private groups and invites, and `/#privacy` for analytics controls. Use `/#terpguessr` for the original photo-game lobby, `/#detective` for Campus Detective, `/#clicker` for Testudo Clicker, `/#leaderboard` for leaderboards, `/#stats` for every game's scores and achievements, and `/#settings` for the player profile and animation preference. Existing TerpGuessr scores and custom photographs keep their original storage keys.
 
 ## Player names, saved stats, and leaderboards
 
@@ -23,9 +23,15 @@ The homepage is the shared game hub. Use `/#terpguessr` for the original photo-g
 - **Anti-cheat:** TerpGuessr and Campus Detective scores are **recalculated on the server** from the raw guesses (pin coordinates; clues used and solved), using the bundled location and mystery datasets. Client-sent totals are ignored. The server checks that daily sets match that day's challenge, rejects custom or retired locations, repeats, wrong difficulty, closed days, and duplicate submissions, and rate-limits requests. Testudo Clicker runs entirely in the browser, so its board is labelled **Self-reported progress**: the server only rejects malformed reports and growth faster than the game allows. This stops casual cheating, not a determined player who reads the bundled answers. Treat rankings as for fun.
 - If the API is unreachable (offline, or a static host without functions), the games keep working and the leaderboard shows an "unavailable" message. A local-only profile joins the leaderboards automatically once the API is reachable.
 
-The API lives in `server/` (`handlers.ts` routes, `verify.ts` server-side scoring, `store.ts` Upstash REST client plus an in-memory store) and is exposed as four Vercel Functions in `api/` (`players`, `scores`, `leaderboard`, `save`). Server files import with explicit `.js` extensions and JSON import attributes so they run in Vercel's Node ESM runtime. The browser client is `src/platform/` (`profile.ts`, `api.ts`, `names.ts`, shared with the server).
+The API lives in `server/` (`handlers.ts` routes, `verify.ts` server-side scoring, `store.ts` Upstash REST client plus an in-memory store) and is exposed as eight Vercel Functions in `api/` (`players`, `scores`, `leaderboard`, `save`, `daily`, `groups`, `referrals`, `admin`). Server files import with explicit `.js` extensions and JSON import attributes so they run in Vercel's Node ESM runtime. The browser client is `src/platform/` (`profile.ts`, `api.ts`, `names.ts`, shared with the server).
 
 Redis keys: `player:{id}` (name, SHA-256 of the token, created time), `name:{key}` (unique-name claim), `save:{id}` (backup JSON, ≤900 KB), `lb:tg|cd:daily:{day}`, `lb:tg|cd:week:{monday}`, `lb:tg|cd:best`, `lb:tc:lifetime|grads|ach` (sorted sets), and short-lived `rl:*` rate-limit counters. Daily boards expire after 45 days and weekly boards after 120.
+
+## Platform upgrade
+
+The shared shell includes Home, Games, Daily Challenge, Leaderboards, Achievements, Profile, and Settings, plus compact mobile navigation. The daily trio combines five TerpGuessr photos, one Detective mystery, and a separate 60-second Testudo Sprint into 3,000 points. Normal Clicker progress stays isolated. Game switching and reload checkpoints preserve active photo and Detective runs. Spoiler-free result cards export in story, square, and landscape sizes; friend matches reproduce published content from a seed and clearly label reported scores.
+
+Read the [platform guide](docs/PLATFORM.md) for architecture, save compatibility, fixed daily scoring and simulation results, board integrity, private groups, referrals, adding a fourth game, deployment, and analytics dashboard/funnel recipes. [`.env.example`](.env.example) lists all optional variables. Analytics are off by default; no paid map API is configured. No production deployment is included in this change.
 
 ## Testudo Clicker
 
@@ -44,15 +50,15 @@ Rub the bronze turtle's nose to earn offerings, spend them on 15 generators (Los
 
 All content is plain TypeScript data in `src/clicker/data/`. No engine changes are needed.
 
-| To add… | Edit | Notes |
-| --- | --- | --- |
-| A generator | `generators.ts` | Add an id to `GeneratorId` in `types.ts`, then an entry with `baseCost`, `baseCps`, `group`, `description`, and a 12×12 `sprite` using the palette letters in `components/art.tsx`. Add five tier names in `upgrades.ts` and two achievement names in `achievements.ts`. |
-| An upgrade | `upgrades.ts` | Pick a list (click, global, golden, synergy, or choice), give a unique `id`, `cost`, `req` (`runEarned`, `clicks`, `owned`, `golden`, `graduations`, `collectibles`, `achievements`), and `effects` (see `Effect` in `types.ts`). Use `exclusive` to make a "choose one" group. |
-| An achievement | `achievements.ts` | `a(id, name, description, check, secret?)`; `check(state, rates)` returns true when earned. |
-| A random event | `events.ts` | Effect fields: `production`, `click`, `gen`/`group` + `genMult`, or `instant` (seconds of production). `weight` sets frequency; `minRank` delays it. Keep events fictional. |
-| A collectible | `collectibles.ts` | Choose a rarity (bonus is in `RARITY_BONUS`), a lucide icon name (also add it to `components/icons.tsx`), and an unlock: `lifetime`, `clicks`, `event`, `graduations`, `owned`, or `drop` (Golden Testudo). |
-| A permanent upgrade | `prestige.ts` | `costs` per level and per-level `effects`; `start`/`startOfferings` grant starting kits. `GRADUATION_MIN`, `POINT_SCALE`, and `ALUMNI_BONUS` control graduation. |
-| A headline or rank | `news.ts`, `ranks.ts` | Headlines are grouped into four tiers by rank. Don't target identifiable people. |
+| To add…             | Edit                  | Notes                                                                                                                                                                                                                                                                           |
+| ------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A generator         | `generators.ts`       | Add an id to `GeneratorId` in `types.ts`, then an entry with `baseCost`, `baseCps`, `group`, `description`, and a 12×12 `sprite` using the palette letters in `components/art.tsx`. Add five tier names in `upgrades.ts` and two achievement names in `achievements.ts`.        |
+| An upgrade          | `upgrades.ts`         | Pick a list (click, global, golden, synergy, or choice), give a unique `id`, `cost`, `req` (`runEarned`, `clicks`, `owned`, `golden`, `graduations`, `collectibles`, `achievements`), and `effects` (see `Effect` in `types.ts`). Use `exclusive` to make a "choose one" group. |
+| An achievement      | `achievements.ts`     | `a(id, name, description, check, secret?)`; `check(state, rates)` returns true when earned.                                                                                                                                                                                     |
+| A random event      | `events.ts`           | Effect fields: `production`, `click`, `gen`/`group` + `genMult`, or `instant` (seconds of production). `weight` sets frequency; `minRank` delays it. Keep events fictional.                                                                                                     |
+| A collectible       | `collectibles.ts`     | Choose a rarity (bonus is in `RARITY_BONUS`), a lucide icon name (also add it to `components/icons.tsx`), and an unlock: `lifetime`, `clicks`, `event`, `graduations`, `owned`, or `drop` (Golden Testudo).                                                                     |
+| A permanent upgrade | `prestige.ts`         | `costs` per level and per-level `effects`; `start`/`startOfferings` grant starting kits. `GRADUATION_MIN`, `POINT_SCALE`, and `ALUMNI_BONUS` control graduation.                                                                                                                |
+| A headline or rank  | `news.ts`, `ranks.ts` | Headlines are grouped into four tiers by rank. Don't target identifiable people.                                                                                                                                                                                                |
 
 The economy is simulated in tests: `src/clicker/simulate.ts` plays a greedy bot (clicks, buys best payback, claims Golden Testudos). `tests/clicker.test.ts` asserts the pacing targets. For an active player the bot gets its first upgrade in ~20 s, a first generator in under 2 minutes, three generator types in ~3 minutes, 1 million offerings in ~9 minutes, and can graduate after ~2¼ hours (people will take longer). The second run graduates ~45% faster. Re-run `npm test` after rebalancing.
 
@@ -66,7 +72,7 @@ The published collection has **62 distinct answers and 310 sourced clues**, rese
 - Autocomplete searches the whole enabled catalog in alphabetical order. Arrow keys select suggestions; Enter submits. Capitalization and punctuation are ignored. Aliases such as ESJ, VMH, STAMP, ERC, and PSC are supported. Long answers allow a small typo tolerance; ambiguous spellings are rejected rather than silently choosing an answer.
 - Recaps show solves, accuracy, average clues per solve, the best case, and personal bests. Sharing includes colored clue squares and scores, with no answers or clue text. Nine detective achievements appear alongside TerpGuessr achievements in My stats.
 
-The combined streak is the union of days on which either game's daily challenge was completed; playing both on a date counts once. Individual game streaks remain separate. Detective saves use `campus-detective:stats:v1` and local collections use `campus-detective:mysteries:v1`. Saved history retains the last 100 investigations, while lifetime solve totals, unique answers, achievement unlocks, and daily dates persist. TerpGuessr retains its own `terpguessr:stats:v1` key, with an optional `dailyDays` field added to preserve combined streak history. Older saves are read without a reset.
+Legacy combined game streaks remain available in personal statistics. The new Daily Terp Challenge streak requires all three daily games; these are separate measures. Individual game streaks remain separate. Detective saves use `campus-detective:stats:v1` and local collections use `campus-detective:mysteries:v1`. Saved history retains the last 100 investigations, while lifetime solve totals, unique answers, achievement unlocks, and daily dates persist. TerpGuessr retains its own `terpguessr:stats:v1` key, with an optional `dailyDays` field added to preserve combined streak history. Older saves are read without a reset.
 
 ### Add or maintain mysteries
 
@@ -76,13 +82,13 @@ Run the development server and open **Manage campus locations → Detective myst
 2. Write exactly five distinct clues from hardest to easiest. Every clue needs its own supporting HTTP(S) source URL. Use the arrow buttons to reorder clues and their sources together. Add an interesting fact supported by those sources.
 3. Supply the landmark's latitude, longitude, and coordinate source when available. Use a mapped building/landmark position, never a camera viewpoint. Check the preview, save, and enable/disable the case as needed. Preview play never changes scores.
 4. Export a JSON backup before deleting or importing. Imports validate the entire collection before replacement and ask for confirmation. JSON exports include all clues, aliases, points, sources, and photo references. Import/export uses JSON, not CSV.
-5. To publish edits, merge the exported `mysteries` into `src/detective/data-a.json` and `data-b.json`, retaining unique IDs, then rebuild. `src/detective/bank.ts` combines those files. Keep stable `locationId` references into `src/locations.json`; update references if a linked photo is replaced. Never use a photo pin to fill an unknown landmark position.
+5. To publish edits, merge the exported `mysteries` into `src/detective/data-a.json` and `data-b.json`, and `data-c.json`, retaining unique IDs, then rebuild. `src/detective/bank.ts` combines those files. Keep stable `locationId` references into `src/locations.json`; update references if a linked photo is replaced. Never use a photo pin to fill an unknown landmark position.
 
 Prefer official UMD sources and primary business/transit sources. Review changing dining operations, bus routes, building names, and opening hours regularly. Keep historical dates explicitly historical. Do not add a plausible detail without evidence. The current source review was performed November 30, 2026. Map positions describe approximate places, not surveyed boundaries; Holzapfel's restored structure is represented by the encompassing ESJ footprint, and Stamp Gallery uses its host building's footprint. OpenStreetMap-derived positions are credited in each case's map-source link; follow the [OpenStreetMap attribution and ODbL guidance](https://www.openstreetmap.org/copyright) when redistributing them.
 
 Pure state transitions and score functions live in `src/detective/logic.ts`; persistence/import validation and achievement rules live in `storage.ts`; presentation, autocomplete, statistics, and editing are separate components. Future multiplayer should reuse those domain rules with server-selected cases, authoritative clue counts/timestamps, duplicate-submission protection, and authenticated room membership. No fabricated multiplayer rankings or global scores are included.
 
-The browser suite covers all three games, the name prompt, and leaderboards at 1440×1000 and 390×844, including all clue levels, failures, aliases, keyboard guessing, daily practice/reset, speed expiry, local editing/reordering/import/export, persistence, sharing, and navigation. The Browser plugin was not available, so these checks use the repository's Playwright workflow. Other browser engines have not been verified.
+The browser suite covers all three games, the name prompt, and leaderboards at 1440×1000 and 390×844, including all clue levels, failures, aliases, keyboard guessing, daily practice/reset, speed expiry, local editing/reordering/import/export, persistence, sharing, and navigation. This upgrade was checked in the in-app browser and with the repository's Playwright regression suite. Other browser engines have not been verified.
 
 ```sh
 npm run build       # TypeScript checks and optimized production build
@@ -97,7 +103,7 @@ npm run test:e2e    # Full gameplay and editor browser regression suite
 
 - **Classic:** five random enabled locations, no time limit.
 - **Daily challenge:** five deterministic locations based on the Eastern calendar date. Everyone on the same published dataset gets the same sequence. It resets at midnight in `America/New_York`, including daylight-saving changes. The first completed attempt is saved; replaying that day's challenge is labeled practice and doesn't change the result or streak. A challenge started before midnight belongs to its starting date.
-- **Speed run:** five locations, 15 seconds per round after both the photo and map are ready. Expiration submits the latest pin; no pin earns zero. Timing uses a monotonic deadline so throttled callbacks don't extend the round. Switching map styles after the clock starts does not reset the deadline.
+- **Speed run:** five locations, 15 seconds per round after both the photo and map are ready. Expiration submits the latest pin; no pin earns zero. Timing uses a persisted wall-clock deadline so reloads and throttled callbacks do not extend the round. Switching map styles after the clock starts does not reset the deadline.
 - **Hard mode:** five enabled photos marked hard.
 - **Unlimited:** explore without a five-round limit, then choose **Finish & save score**. Every location appears once; when this finite collection is exhausted the game ends. Unlimited scores don't compete with five-round personal bests.
 
@@ -126,7 +132,7 @@ Export your collection and replace `src/locations.json` with the export's `locat
 
 The collection contains **68 authentic Wikimedia Commons campus-area photographs: 56 playable photos across 33 physical location groups and 12 withheld photos** retained in the editor with review notes. The active pool uses original EXIF camera GPS or explicit Commons P1259 photographer-viewpoint statements, checked against the scene. P9149 depicted-place coordinates are never substituted for camera positions. These are real photos; the generated visual concept is only a design reference and is not a gameplay asset.
 
-The complete machine-readable attribution is in [`public/photo-credits.json`](public/photo-credits.json), and location metadata is in [`src/locations.json`](src/locations.json). Files were resized and re-encoded to WebP, their metadata removed, and responsive display may crop the edges. Each photo remains under its source Creative Commons license; follow its attribution and ShareAlike terms when redistributing an adapted image. Code and UI do not change those individual image licenses. The hero uses the same licensed McKeldin Mall photograph as the collection.
+The complete machine-readable attribution is in [`public/photo-credits.json`](public/photo-credits.json), and location metadata is in [`src/locations.json`](src/locations.json). Files were resized and re-encoded to WebP, their metadata removed, and responsive display may crop the edges. Each photo remains under its source Creative Commons license; follow its attribution and ShareAlike terms when redistributing an adapted image. Code and UI do not change those individual image licenses. Platform card artwork and the turtle d-pad logo are original generated illustrations; game photographs retain their source licenses.
 
 **Camera coordinates and landmark coordinates are different.** For example, the old chapel photograph's source explicitly describes the coordinates as those of the depicted place. It is retired and replaced by another chapel photo whose camera GPS is about 230 feet farther east, on the entrance approach. The old Stamp and library shots lack enough camera-position evidence. The legacy stitched Preinkert panorama is withheld in favor of clearer exterior views with explicit photographer-viewpoint records. The indoor archive, extreme sculpture close-up, and outdated construction view are also excluded from normal play because they provide unfair clues.
 
@@ -207,7 +213,7 @@ React 19 + TypeScript + Vite + Tailwind CSS 4 + Leaflet/React Leaflet + MapLibre
 
 ## Deploy on Vercel for free
 
-The site is a static Vite build plus four small serverless functions. Vercel's free Hobby plan covers both, and the leaderboard database is a free Upstash Redis database connected from the Vercel dashboard. Check each provider's current free-plan limits; Hobby is for personal, non-commercial projects.
+The site is a static Vite build plus eight small serverless functions. Use the existing Vercel project and optional Upstash database. Analytics stay off unless explicitly configured and accepted by the player. Check current provider plan limits before enabling services; the app does not activate billing.
 
 1. **Put the code on GitHub.** Create an empty repository on GitHub, then from this folder: `git add -A`, `git commit -m "Campus games"`, `git branch -M main`, `git remote add origin <your repo URL>`, `git push -u origin main`.
 2. **Import it into Vercel.** Sign in at vercel.com with GitHub → **Add New… → Project** → pick the repository → **Deploy**. `vercel.json` already sets the Vite preset, `npm run build`, and the `dist` output, and Vercel picks up `api/` automatically. No environment variables are needed for this first deploy; the games work, and the leaderboard says it isn't connected yet.
@@ -219,7 +225,7 @@ Notes:
 
 - HTTPS (which Vercel provides) is needed for sharing/clipboard and fullscreen. Share text uses the current origin automatically.
 - Each deployed domain (including preview URLs) has its own browser storage. Players should use the main production URL; the player code moves a profile between them.
-- Free-plan usage: each finished game is a few Redis commands; a leaderboard view is ~3–30 (anonymous views are cached at the edge for 20 seconds). That comfortably fits a campus audience on Upstash's free tier; Upstash shows usage in its console.
+- Usage depends on game completions, aggregate transactions, and leaderboard/profile views. Check Redis and hosting quotas in your provider consoles; no cost or capacity guarantee is implied.
 - Other static hosts (Netlify, Cloudflare Pages) still serve the games, but without Vercel Functions the leaderboard stays offline unless you port `server/handlers.ts` to their function format (it uses standard `Request`/`Response`).
 
 The detailed map uses [OpenFreeMap](https://openfreemap.org/), whose public service has no API keys, registration, or map-view/request billing and permits commercial use. Its Liberty style provides cleaner building outlines and labels. Attribution to OpenFreeMap, OpenMapTiles, and OpenStreetMap stays visible. The provider has no SLA; like other public online services it requires a connection and can have outages. **No Google Cloud project, credit card, or billable Google Maps API is configured.**
@@ -232,7 +238,7 @@ The current backend is deliberately small: nickname profiles with a secret playe
 
 - **Stronger anti-cheat:** have the server choose each game's locations and return photos without coordinates until a guess is submitted, with server-side timing for Speed mode. Today the client bundles the answer data, so a determined player can look it up.
 - **UMD email verification:** send a one-time code to a `umd.edu` address from a function (e.g. via an email API) and store a `verified` flag on `player:{id}`. Never expose email addresses on boards.
-- **Friend groups, fraternity/sorority, and organization boards:** add `group:{id}` hashes and `group:{id}:members` sets, then intersect them with the existing sorted sets (`ZINTERSTORE`) or keep per-group boards updated in `scores`.
+- **Group improvements:** private invite-code groups now exist. Future work can add leaving/removing members, invite rotation, and optional weekly/monthly group periods. Keep affiliations private.
 - **Multiplayer:** a shared session id selected by the server, with each player's submissions scored by the existing `verify.ts` functions.
 - To move to Supabase/Postgres instead, keep `verify.ts` as the scoring source of truth and replace `store.ts`; the HTTP API used by `src/platform/api.ts` can stay the same.
 
@@ -243,7 +249,7 @@ Changing a published daily dataset changes the daily challenge; version the data
 - Local scores and editor changes live on the device and origin; backups cover stats and the clicker save, not custom photo or mystery collections. Backups are last-write-wins per profile.
 - Player codes are the only credential. Anyone with a code controls that profile, and a lost code can't be recovered.
 - Leaderboard anti-cheat is basic (see above), and Testudo Clicker results are self-reported.
-- Unfinished TerpGuessr and Campus Detective games don't resume after reload. A confirmation protects in-app navigation away from a game.
+- Unfinished photo and Detective games now resume across navigation/reload using versioned checkpoints. Timed deadlines continue; unfinished sessions are device-local and not restored from a cloud backup.
 - Unlimited ends when the available collection is exhausted to avoid repeat locations.
 - The active collection is small and some photographs are older. Dormitories, dining halls, Greek Row, and downtown await your camera-verified photos. Retired images stay in the editor for review.
 - Geotags have variable accuracy. This is casual play, not an authoritative competition.

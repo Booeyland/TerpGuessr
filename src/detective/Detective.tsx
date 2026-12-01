@@ -42,6 +42,20 @@ import {
 import { writeJSON } from "../storage";
 import { countdown, easternDay } from "../logic";
 import AnswerInput from "./AnswerInput";
+import {
+  clearCheckpoint,
+  readCheckpoint,
+  saveCheckpoint,
+} from "../platform/checkpoints";
+import { entryFor, loadDailyStore, recordDaily } from "../platform/daily";
+import {
+  challengeRandom,
+  saveFriendResult,
+  type FriendChallenge,
+} from "../platform/challenges";
+import { track, trackGameEnd, trackGameStart } from "../platform/analytics";
+import SocialActions from "../components/SocialActions";
+import { FriendComparison } from "../components/FriendChallenge";
 const CampusMap = lazy(() => import("../components/CampusMap"));
 interface Session {
   id: string;
@@ -49,6 +63,16 @@ interface Session {
   day: string;
   mysteries: Mystery[];
   practice: boolean;
+  seed: string;
+  startedAt: number;
+  challenge?: FriendChallenge;
+}
+interface DetectiveCheckpoint {
+  session: Session;
+  index: number;
+  state: CaseState;
+  rounds: CaseResult[];
+  deadlineAt: number;
 }
 function AnswerReveal({
   mystery,
@@ -157,20 +181,30 @@ export default function Detective({
   locations,
   onBusy,
   onStats,
+  launch,
 }: {
   locations: CampusLocation[];
   onBusy: (busy: boolean) => void;
   onStats: () => void;
+  launch?: { id: string; mode: DetectiveMode; challenge?: FriendChallenge };
 }) {
   const [bank] = useState(() => loadMysteries(bundledMysteries));
+  const [boot] = useState(() => {
+    const p = readCheckpoint<DetectiveCheckpoint>("detective");
+    return p?.session?.mysteries?.length && p.state && Array.isArray(p.rounds)
+      ? p
+      : null;
+  });
   const [stats, setStats] = useState(loadDetectiveStats);
   const [ranked, setRanked] = useState("");
-  const [mode, setMode] = useState<DetectiveMode>("classic");
-  const [session, setSession] = useState<Session | null>(null);
-  const [index, setIndex] = useState(0);
-  const [state, setState] = useState(initialCase);
+  const [mode, setMode] = useState<DetectiveMode>(
+    boot?.session.mode || "classic",
+  );
+  const [session, setSession] = useState<Session | null>(boot?.session || null);
+  const [index, setIndex] = useState(boot?.index || 0);
+  const [state, setState] = useState(boot?.state || initialCase);
   const stateRef = useRef(state);
-  const [rounds, setRounds] = useState<CaseResult[]>([]);
+  const [rounds, setRounds] = useState<CaseResult[]>(boot?.rounds || []);
   const [finished, setFinished] = useState<Investigation | null>(null);
   const [remaining, setRemaining] = useState(30);
   const [notice, setNotice] = useState("");
@@ -180,7 +214,32 @@ export default function Detective({
   const [newBest, setNewBest] = useState(false);
   const [reset, setReset] = useState(countdown);
   const finalized = useRef(new Set<string>());
-  const deadline = useRef(0);
+  const deadline = useRef(boot?.deadlineAt || 0);
+  const timerCase = useRef(boot ? boot.session.id + ":" + boot.index : "");
+  const lastLaunch = useRef("");
+  useEffect(() => {
+    if (!launch || lastLaunch.current === launch.id) return;
+    lastLaunch.current = launch.id;
+    if (
+      session?.mode === "daily" &&
+      launch.mode === "daily" &&
+      !finished &&
+      session.day === easternDay()
+    )
+      return;
+    start(launch.mode, launch.challenge);
+  }, [launch]);
+  useEffect(() => {
+    if (session && !finished)
+      saveCheckpoint("detective", {
+        session,
+        index,
+        state,
+        rounds,
+        deadlineAt: deadline.current,
+      });
+    else clearCheckpoint("detective");
+  }, [session, index, state, rounds, finished]);
   useEffect(() => {
     const t = setInterval(() => setReset(countdown()), 1000);
     return () => clearInterval(t);
@@ -191,47 +250,79 @@ export default function Detective({
   }, [session, finished, onBusy]);
   const current = session?.mysteries[index];
   function act(action: Parameters<typeof advanceCase>[1]) {
-    const expired=session?.mode==='speed'&&deadline.current>0&&performance.now()>=deadline.current;
-    const next = advanceCase(stateRef.current, expired?{type:'timeout'}:action);
+    const expired =
+      session?.mode === "speed" &&
+      deadline.current > 0 &&
+      Date.now() >= deadline.current;
+    const next = advanceCase(
+      stateRef.current,
+      expired ? { type: "timeout" } : action,
+    );
     stateRef.current = next;
     setState(next);
   }
   useEffect(() => {
     if (!session || session.mode !== "speed" || finished) return;
-    deadline.current = performance.now() + 30000;
-    setRemaining(30);
+    if (timerCase.current !== session.id + ":" + index) {
+      deadline.current = Date.now() + 30000;
+      timerCase.current = session.id + ":" + index;
+      saveCheckpoint("detective", {
+        session,
+        index,
+        state: stateRef.current,
+        rounds,
+        deadlineAt: deadline.current,
+      });
+    }
+    setRemaining(
+      Math.max(0, Math.ceil((deadline.current - Date.now()) / 1000)),
+    );
     const timer = setInterval(() => {
       if (stateRef.current.status !== "open") return;
-      const n = Math.max(
-        0,
-        Math.ceil((deadline.current - performance.now()) / 1000),
-      );
+      const n = Math.max(0, Math.ceil((deadline.current - Date.now()) / 1000));
       setRemaining(n);
       if (n === 0) act({ type: "timeout" });
     }, 100);
     return () => clearInterval(timer);
   }, [session, index, finished]);
-  function start() {
+  function start(selectedMode = mode, challenge?: FriendChallenge) {
     const day = easternDay();
+    if (session)
+      track("game_restarted", { game: "detective", mode: selectedMode });
+    if (session && !finished)
+      track(
+        "game_abandoned",
+        { game: "detective", mode: session.mode, reason: "restarted" },
+        "abandon:" + session.id,
+      );
+    setMode(selectedMode);
+    const seed = challenge?.seed || crypto.randomUUID();
     const mysteries = chooseMysteries(
-      mode === "daily" ? bundledMysteries : bank,
-      mode,
+      selectedMode === "daily" || challenge ? bundledMysteries : bank,
+      selectedMode,
       day,
+      challengeRandom(seed),
     );
-    const required = mode === "daily" || mode === "unlimited" ? 1 : 5;
+    const required =
+      selectedMode === "daily" || selectedMode === "unlimited" ? 1 : 5;
     if (mysteries.length < required) {
       setNotice(
         "This mode needs more enabled, distinct mysteries. Add them in the local mystery editor.",
       );
       return;
     }
+    const sessionId = crypto.randomUUID();
     setSession({
-      id: crypto.randomUUID(),
-      mode,
+      id: sessionId,
+      mode: selectedMode,
       day,
       mysteries,
       practice:
-        mode === "daily" && loadDetectiveStats().dailyDays.includes(day),
+        selectedMode === "daily" &&
+        !!entryFor(loadDailyStore(), day).games.detective,
+      seed,
+      startedAt: Date.now(),
+      challenge,
     });
     setRounds([]);
     setIndex(0);
@@ -242,6 +333,7 @@ export default function Detective({
     setNewBest(false);
     setCopied(false);
     setShareValue("");
+    trackGameStart("detective", challenge ? "friend" : selectedMode, sessionId);
   }
   function guess(value: string) {
     if (!current || stateRef.current.status !== "open") return;
@@ -278,6 +370,7 @@ export default function Detective({
     );
     setRanked("");
     if (!practice) {
+      if (game.mode === "daily") recordDaily("detective", game.score, game.day);
       if (game.mode !== "unlimited")
         void submitDetective(game)
           .then((r) => {
@@ -291,17 +384,56 @@ export default function Detective({
           .catch(() => {});
       const next = recordInvestigation(latest, game);
       setStats(next);
+      if (
+        ["classic", "hard", "speed"].includes(session.mode) &&
+        game.score > latest.best
+      )
+        track("personal_best_achieved", {
+          game: "detective",
+          mode: session.mode,
+          score: game.score,
+        });
+      for (const achievement of next.achievements.filter(
+        (a) => !latest.achievements.includes(a),
+      ))
+        track("achievement_unlocked", { game: "detective", achievement });
       if (!writeJSON(DETECTIVE_KEYS.stats, next))
         setNotice(
           "Your results are visible, but device storage is unavailable. Share a copy to keep them.",
         );
     }
     setFinished(game);
+    clearCheckpoint("detective");
+    trackGameEnd(
+      "detective",
+      session.challenge ? "friend" : game.mode,
+      session.id,
+      game.score,
+      results.length,
+      Math.round((Date.now() - session.startedAt) / 1000),
+    );
+    if (session.challenge) {
+      saveFriendResult({
+        challenge: session.challenge,
+        scores: results.map((r) => r.score),
+        date: game.date,
+      });
+    }
     onBusy(false);
   }
   function next() {
     if (!session || !current || stateRef.current.status === "open") return;
     const results = [...rounds, toCaseResult(current, stateRef.current)];
+    track(
+      "round_completed",
+      {
+        game: "detective",
+        mode: session.mode,
+        score: stateRef.current.score,
+        rounds_completed: index + 1,
+      },
+      `case:${session.id}:${index}`,
+    );
     if (index === session.mysteries.length - 1) {
       finish(results);
       return;
@@ -314,6 +446,7 @@ export default function Detective({
   }
   async function share() {
     if (!finished) return;
+    track("share_button_clicked", { game: "detective", mode: finished.mode });
     const text = shareInvestigation(
       finished,
       location.origin + "/#detective",
@@ -326,6 +459,7 @@ export default function Detective({
       }
       await navigator.clipboard.writeText(text);
       setCopied(true);
+      track("result_copied", { game: "detective", mode: finished.mode });
     } catch (e) {
       if ((e as Error).name !== "AbortError") setShareValue(text);
     }
@@ -423,11 +557,56 @@ export default function Detective({
             <Share2 size={17} />
             {copied ? "Copied to clipboard" : "Share investigation"}
           </button>
-          <button className="primary" onClick={start}>
+          <button className="primary" onClick={() => start()}>
             Play again
             <ArrowRight size={18} />
           </button>
         </div>
+        <SocialActions
+          card={{
+            title:
+              finished.mode === "daily"
+                ? "Campus Detective Daily"
+                : "Campus Detective",
+            subtitle: finished.day,
+            score:
+              finished.score.toLocaleString() +
+              " / " +
+              (finished.rounds.length * 5000).toLocaleString(),
+            lines: [
+              `${recap.solved}/${finished.rounds.length} solved`,
+              `${dayStreak(stats.dailyDays, finished.day)}-day streak`,
+            ],
+            url: location.origin + "/#detective",
+          }}
+          challenge={
+            session &&
+            ["classic", "hard", "speed"].includes(finished.mode) &&
+            chooseMysteries(
+              bundledMysteries,
+              session.mode,
+              session.day,
+              challengeRandom(session.seed),
+            ).every((m, i) => m.id === session.mysteries[i]?.id)
+              ? {
+                  version: 1,
+                  game: "detective",
+                  mode: finished.mode as "classic" | "hard" | "speed",
+                  seed: session.seed,
+                  hostScores: finished.rounds.map((r) => r.score),
+                  createdAt: finished.date,
+                  rulesVersion: 1,
+                }
+              : null
+          }
+        />
+        {session?.challenge && (
+          <FriendComparison
+            challenge={session.challenge}
+            scores={finished.rounds.map((r) => r.score)}
+            onRematch={() => start(session.mode, session.challenge)}
+          />
+        )}
         {shareValue && (
           <label className="manual-share">
             Copy spoiler-free results
@@ -476,7 +655,10 @@ export default function Detective({
               key={m}
               aria-pressed={mode === m}
               className={mode === m ? "selected" : ""}
-              onClick={() => setMode(m)}
+              onClick={() => {
+                setMode(m);
+                track("game_mode_selected", { game: "detective", mode: m });
+              }}
             >
               {MODES[m].label}
             </button>
@@ -494,7 +676,7 @@ export default function Detective({
               </span>
             )}
           </div>
-          <button className="primary" onClick={start}>
+          <button className="primary" onClick={() => start()}>
             {mode === "daily" && stats.dailyDays.includes(today)
               ? "Practice today’s mystery"
               : "Open a case"}
@@ -705,6 +887,15 @@ export default function Detective({
                   if (session.mode === "unlimited" && rounds.length)
                     finish(rounds);
                   else {
+                    track(
+                      "game_abandoned",
+                      {
+                        game: "detective",
+                        mode: session.mode,
+                        reason: "explicit_exit",
+                      },
+                      "abandon:" + session.id,
+                    );
                     setSession(null);
                     onBusy(false);
                   }

@@ -10,18 +10,28 @@ import {
 import { cleanName, nameError, nameKey } from "../src/platform/names.js";
 import { easternDay } from "../src/logic.js";
 
-export type Route = "players" | "scores" | "leaderboard" | "save";
+export type Route =
+  | "players"
+  | "scores"
+  | "leaderboard"
+  | "save"
+  | "daily"
+  | "groups"
+  | "referrals"
+  | "admin";
 
 const BACKUP_KEYS = [
   "terpguessr:stats:v1",
   "campus-detective:stats:v1",
   "testudo-clicker:save:v1",
   "campus-games:reduced-motion",
+  "terp-arcade:daily:v1",
+  "terp-arcade:friends:v1",
 ];
 const MAX_BODY = 950_000;
 const DAY_SECONDS = 86400;
 
-const json = (
+export const json = (
   data: unknown,
   status = 200,
   headers: Record<string, string> = {},
@@ -34,7 +44,7 @@ const json = (
       ...headers,
     },
   });
-const error = (status: number, message: string) =>
+export const error = (status: number, message: string) =>
   json({ error: message }, status);
 
 function randomString(bytes: number) {
@@ -66,7 +76,7 @@ function clientIp(req: Request) {
   );
 }
 
-async function limited(
+export async function limited(
   store: Store,
   key: string,
   max: number,
@@ -79,7 +89,7 @@ async function limited(
   return Number(count) > max;
 }
 
-async function readBody(req: Request): Promise<Record<string, unknown>> {
+export async function readBody(req: Request): Promise<Record<string, unknown>> {
   const text = await req.text();
   if (text.length > MAX_BODY)
     throw new InvalidSubmission("Request is too large.");
@@ -100,7 +110,7 @@ function parseCode(value: string | null | undefined) {
   return m ? { id: m[1], token: m[2] } : null;
 }
 
-async function authenticate(store: Store, credentials: string | null) {
+export async function authenticate(store: Store, credentials: string | null) {
   const code = parseCode(credentials);
   if (!code) return null;
   const [name, hash] = (
@@ -339,6 +349,34 @@ interface BoardDef {
   display?: (score: number) => string;
 }
 const BOARDS: Record<string, BoardDef> = {
+  "arcade-daily": {
+    key: (d) => `lb:arcade:daily:${d}`,
+    title: "Daily Terp Challenge · Today",
+    period: (d) => d,
+    verified: false,
+  },
+  "arcade-week": {
+    key: (d) => `lb:arcade:week:${weekStart(d)}`,
+    title: "Daily Terp Challenge · Weekly total",
+    period: (d) => `Week of ${weekStart(d)}`,
+    verified: false,
+  },
+  "arcade-month": {
+    key: (d) => `lb:arcade:month:${d.slice(0, 7)}`,
+    title: "Daily Terp Challenge · Monthly total",
+    period: (d) => d.slice(0, 7),
+    verified: false,
+  },
+  "arcade-completions": {
+    key: () => `lb:arcade:completions`,
+    title: "Daily Terp Challenge · All-time completions",
+    verified: false,
+  },
+  "arcade-streak": {
+    key: () => `lb:arcade:streak`,
+    title: "Daily Terp Challenge · Longest streaks",
+    verified: false,
+  },
   "tg-daily": {
     key: (d) => `lb:tg:daily:${d}`,
     title: "TerpGuessr · Today's daily",
@@ -360,18 +398,18 @@ const BOARDS: Record<string, BoardDef> = {
     key: (d) => `lb:cd:daily:${d}`,
     title: "Campus Detective · Today's daily mystery",
     period: (d) => d,
-    verified: true,
+    verified: false,
   },
   "cd-week": {
     key: (d) => `lb:cd:week:${weekStart(d)}`,
     title: "Campus Detective · Daily total this week",
     period: (d) => `Week of ${weekStart(d)}`,
-    verified: true,
+    verified: false,
   },
   "cd-best": {
     key: () => "lb:cd:best",
     title: "Campus Detective · All-time best five-case game",
-    verified: true,
+    verified: false,
   },
   "tc-lifetime": {
     key: () => "lb:tc:lifetime",
@@ -476,6 +514,13 @@ export async function handle(
     );
   try {
     switch (route) {
+      case "daily":
+      case "groups":
+      case "referrals":
+      case "admin":
+        return await (
+          await import("./arcade.js")
+        ).handleArcade(route, req, store, now);
       case "players":
         return await players(req, store, now);
       case "scores":

@@ -9,6 +9,16 @@ import { loadProfile } from "../platform/profile";
 
 const GROUPS = [
   {
+    game: "Daily Terp Challenge",
+    boards: [
+      ["arcade-daily", "Today"],
+      ["arcade-week", "This week"],
+      ["arcade-month", "This month"],
+      ["arcade-completions", "Completions"],
+      ["arcade-streak", "Streaks"],
+    ],
+  },
+  {
     game: "TerpGuessr",
     boards: [
       ["tg-daily", "Today"],
@@ -103,7 +113,7 @@ export function BoardTable({
 }
 
 export default function Leaderboard() {
-  const [board, setBoard] = useState<string>("tg-daily");
+  const [board, setBoard] = useState<string>("arcade-daily");
   const [refresh, setRefresh] = useState(0);
   const { data, error, loading } = useLeaderboard(board, refresh);
   const profile = loadProfile();
@@ -168,7 +178,7 @@ export default function Leaderboard() {
               )}
               {data.verified
                 ? "Scored by the server"
-                : "Self-reported progress"}
+                : "Includes locally reported play"}
             </span>
           </div>
         )}
@@ -187,11 +197,14 @@ export default function Leaderboard() {
           </div>
         )}
         {data && <BoardTable data={data} />}
-        {data && !data.verified && (
+        {data && (
           <p className="muted board-note">
-            Testudo Clicker runs on your device, so these numbers are reported
-            by players' browsers and only sanity-checked. TerpGuessr and Campus
-            Detective scores are recalculated by the server from your guesses.
+            Ordinary Clicker progress is self-reported. The daily sprint is
+            replayed by the server. Photo scores are recalculated from reported
+            pins; Detective clue counts and solves are reported by the browser.
+            These are friendly standings, not verified competitive results.
+            {board.startsWith("arcade-") &&
+              " Weekly totals sum completed daily trios from Monday through Sunday; monthly totals use the Eastern calendar month."}
           </p>
         )}
         <button

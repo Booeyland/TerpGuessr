@@ -91,6 +91,36 @@ export class MemoryStore implements Store {
 
   run([name, key, ...args]: string[]): unknown {
     switch (name.toUpperCase()) {
+      case "EVAL": {
+        if (!key.startsWith("-- terp-arcade-daily-v1"))
+          throw Error("Unsupported local script.");
+        const count = Number(args[0]);
+        const keys = args.slice(1, 1 + count);
+        const [receipt, total, player, day, previous] = args.slice(1 + count);
+        const old = this.run(["GET", keys[0]]);
+        if (old !== null) return old;
+        this.run(["SET", keys[0], receipt, "EX", "31536000"]);
+        this.run(["ZADD", keys[1], total, player]);
+        this.run(["ZINCRBY", keys[2], total, player]);
+        this.run(["ZINCRBY", keys[3], total, player]);
+        this.run(["ZINCRBY", keys[4], "1", player]);
+        const last = this.run(["HGET", keys[6], "last"]) as string | null;
+        const streak =
+          last === previous
+            ? Number(this.run(["HGET", keys[6], "streak"]) || 0) + 1
+            : 1;
+        if (!last || last < day) {
+          this.run(["HSET", keys[6], "last", day, "streak", String(streak)]);
+          this.run(["ZADD", keys[5], "GT", String(streak), player]);
+        }
+        for (const [i, seconds] of [
+          [1, 3888000],
+          [2, 10368000],
+          [3, 31536000],
+        ])
+          this.run(["EXPIRE", keys[i], String(seconds)]);
+        return receipt;
+      }
       case "GET": {
         const v = this.live(key);
         return typeof v === "string" ? v : null;
@@ -127,6 +157,12 @@ export class MemoryStore implements Store {
           (this.live(key) as Map<string, string> | undefined)?.get(args[0]) ??
           null
         );
+      case "HINCRBY": {
+        const h = this.hash(key);
+        const n = Number(h.get(args[0]) || 0) + Number(args[1]);
+        h.set(args[0], String(n));
+        return n;
+      }
       case "HMGET": {
         const h = this.live(key) as Map<string, string> | undefined;
         return args.map((f) => h?.get(f) ?? null);

@@ -10,7 +10,9 @@ async function saveState(page: Page, patch: Record<string, unknown>) {
   await page.getByTestId("testudo").click();
   // Leaving the game unmounts it, which saves; then patch the stored save.
   await page.getByRole("button", { name: "Games", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Continue" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Continue Testudo Clicker" }),
+  ).toBeVisible();
   await page.evaluate(
     ([key, p]) => {
       const raw = JSON.parse(localStorage.getItem(key as string)!);
@@ -39,14 +41,11 @@ test.describe("first visit", () => {
     await dialog.getByLabel("Player name").fill(name);
     await dialog.getByRole("button", { name: "Start playing" }).click();
     await expect(dialog).toBeHidden();
-    await expect(page.getByText(`Welcome back, ${name}.`)).toBeVisible();
+    await page.getByRole("button", { name: "Profile", exact: true }).click();
+    await expect(page.locator(".profile-title h1")).toHaveText(name);
     await page.reload();
     await expect(page.getByRole("dialog")).toBeHidden();
-    await expect(
-      page.getByRole("button", { name: new RegExp(`Signed in as ${name}`) }),
-    ).toBeVisible();
-    // Settings shows a player code for restoring on another device.
-    await page.getByRole("button", { name: /Signed in as/ }).click();
+    await page.getByRole("button", { name: "Settings", exact: true }).click();
     await page.getByRole("button", { name: "Show player code" }).click();
     await expect(page.getByTestId("player-code")).toHaveText(
       /^[0-9a-f]{16}\.[A-Za-z0-9_-]+$/,
@@ -92,7 +91,8 @@ test.describe("first visit", () => {
     });
     expect(result).toMatchObject({ accepted: true, score: 25000 });
     await page
-      .getByRole("button", { name: "Leaderboard", exact: true })
+      .getByRole("navigation", { name: "Main navigation" })
+      .getByRole("button", { name: "Leaderboards", exact: true })
       .click();
     await page.getByRole("button", { name: "All-time" }).first().click();
     const row = page.locator(".board-table li.you");
@@ -134,7 +134,9 @@ test.describe("Testudo Clicker", () => {
       (await balance(page).textContent())!.replace(/,/g, ""),
     );
     await page.getByRole("button", { name: "Games", exact: true }).click();
-    await expect(page.getByRole("button", { name: "Continue" })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Continue Testudo Clicker" }),
+    ).toBeVisible();
     await page.getByRole("button", { name: "Play TerpGuessr" }).click();
     await page.goto("/#clicker");
     const after = Number(

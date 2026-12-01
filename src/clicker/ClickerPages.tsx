@@ -45,7 +45,7 @@ Rank: ${RANKS[rankIndex(s)].name}
 Graduations: ${s.graduations}
 Achievements: ${s.achievements.length}/${ACHIEVEMENTS.length}
 
-Fear the Turtle.
+Can you build a bigger Testudo empire?
 ${url}/#clicker`;
 }
 

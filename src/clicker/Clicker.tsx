@@ -56,6 +56,8 @@ import { Scene, Sprite, TestudoArt } from "./components/art";
 import { NamedIcon } from "./components/icons";
 import { play } from "./sound";
 import { reportClicker } from "../platform/api";
+import { track, trackGameStart } from "../platform/analytics";
+import SocialActions from "../components/SocialActions";
 import {
   AchievementsPage,
   AlumniPage,
@@ -103,6 +105,16 @@ function boot() {
 
 export default function Clicker({ reducedMotion }: { reducedMotion: boolean }) {
   const [initial] = useState(boot);
+  const [analyticsSession] = useState(() => crypto.randomUUID());
+  useEffect(() => {
+    trackGameStart("clicker", "empire", analyticsSession);
+    if (initial.away?.earned.gt(0))
+      track(
+        "offline_reward_claimed",
+        { game: "clicker", mode: "empire", duration: initial.away.elapsed },
+        "offline:" + analyticsSession,
+      );
+  }, []);
   const stateRef = useRef<ClickerState>(initial.state);
   const [, setFrame] = useState(0);
   const [page, setPage] = useState<Page>("play");
@@ -134,6 +146,12 @@ export default function Clicker({ reducedMotion }: { reducedMotion: boolean }) {
 
   const pushNotices = useCallback((notices: Notice[]) => {
     if (!notices.length) return;
+    for (const notice of notices)
+      if (notice.kind === "achievement")
+        track("achievement_unlocked", {
+          game: "clicker",
+          achievement: notice.title,
+        });
     const settings = stateRef.current.settings;
     if (settings.sound) {
       if (notices.some((n) => n.kind === "achievement")) play("achievement");
@@ -261,6 +279,11 @@ export default function Clicker({ reducedMotion }: { reducedMotion: boolean }) {
   function onGolden() {
     const n = claimGolden(stateRef.current);
     if (!n) return;
+    track("golden_testudo_clicked", {
+      game: "clicker",
+      mode: "empire",
+      count: stateRef.current.goldenClicked,
+    });
     if (stateRef.current.settings.sound) play("golden");
     pushNotices([n]);
     rerender();
@@ -268,6 +291,8 @@ export default function Clicker({ reducedMotion }: { reducedMotion: boolean }) {
 
   function buyGen(id: GeneratorId) {
     const state = stateRef.current;
+    const first = state.generatorsBought === 0;
+    const newType = state.generators[id] === 0;
     const bought = buyGenerator(
       state,
       id,
@@ -275,6 +300,18 @@ export default function Clicker({ reducedMotion }: { reducedMotion: boolean }) {
       computeRates(state),
     );
     if (bought) {
+      if (first)
+        track("first_generator_purchased", {
+          game: "clicker",
+          mode: "empire",
+          generator: id,
+        });
+      if (newType)
+        track("generator_type_unlocked", {
+          game: "clicker",
+          mode: "empire",
+          generator: id,
+        });
       if (state.settings.sound) play("buy");
       setFlash(id + ":" + Date.now());
       rerender();
@@ -283,6 +320,11 @@ export default function Clicker({ reducedMotion }: { reducedMotion: boolean }) {
 
   function buyUp(id: string) {
     if (buyUpgrade(stateRef.current, id)) {
+      track("upgrade_purchased", {
+        game: "clicker",
+        mode: "empire",
+        upgrade: id,
+      });
       if (stateRef.current.settings.sound) play("buy");
       setFlash(id + ":" + Date.now());
       rerender();
@@ -297,6 +339,16 @@ export default function Clicker({ reducedMotion }: { reducedMotion: boolean }) {
   }
 
   const rank = rankIndex(s);
+  const priorRank = useRef(rank);
+  useEffect(() => {
+    if (rank > priorRank.current)
+      track("progression_rank_reached", {
+        game: "clicker",
+        mode: "empire",
+        rank: RANKS[rank].name,
+      });
+    priorRank.current = rank;
+  }, [rank]);
   const nextRank = RANKS[rank + 1];
   const tier = newsTier(rank);
   const pool = NEWS.slice(0, tier + 1).flat();
@@ -879,6 +931,11 @@ export default function Clicker({ reducedMotion }: { reducedMotion: boolean }) {
           onClose={() => setGraduating(false)}
           onDone={() => {
             setGraduating(false);
+            track("graduation_completed", {
+              game: "clicker",
+              mode: "empire",
+              count: s.graduations,
+            });
             if (s.settings.sound) play("graduate");
             pushNotices([
               {
@@ -1070,7 +1127,9 @@ function UpgradeList({
 
 function ShareButton({ s, rates }: { s: ClickerState; rates: Rates }) {
   const [copied, setCopied] = useState("");
+  const [cards, setCards] = useState(false);
   async function share() {
+    track("share_button_clicked", { game: "clicker", mode: "empire" });
     const text = shareSummary(s, rates);
     try {
       if (navigator.share)
@@ -1078,6 +1137,7 @@ function ShareButton({ s, rates }: { s: ClickerState; rates: Rates }) {
       else {
         await navigator.clipboard.writeText(text);
         setCopied("Copied your progress summary.");
+        track("result_copied", { game: "clicker", mode: "empire" });
       }
     } catch {
       setCopied(text);
@@ -1089,6 +1149,29 @@ function ShareButton({ s, rates }: { s: ClickerState; rates: Rates }) {
         <Share2 size={16} /> Share progress
       </button>
       {copied && <p className="muted share-fallback">{copied}</p>}
+      <button onClick={() => setCards(!cards)}>
+        Result cards & friend sprints
+      </button>
+      {cards && (
+        <>
+          <SocialActions
+            card={{
+              title: "Testudo Clicker",
+              subtitle: RANKS[rankIndex(s)].name,
+              score: formatNumber(s.lifetime) + " lifetime offerings",
+              lines: [
+                formatNumber(rates.cps) + "/sec",
+                `${s.graduations} graduations`,
+                `${s.achievements.length}/${ACHIEVEMENTS.length} achievements`,
+              ],
+              url: location.origin + "/#clicker",
+            }}
+          />
+          <a href="#clicker-daily">
+            Play a 60-second sprint to challenge a friend
+          </a>
+        </>
+      )}
     </>
   );
 }

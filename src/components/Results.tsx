@@ -4,6 +4,9 @@ import type { GameRecord } from "../types";
 import { formatDistance, modeInfo, rank } from "../logic";
 import CampusMap from "./CampusMap";
 import { shareText } from "../platform/share";
+import { track } from "../platform/analytics";
+import type { FriendChallenge } from "../platform/challenges";
+import SocialActions from "./SocialActions";
 export { shareText };
 export default function Results({
   game,
@@ -13,6 +16,7 @@ export default function Results({
   streak = 0,
   onPlay,
   onHome,
+  challenge,
 }: {
   game: GameRecord;
   isBest: boolean;
@@ -22,6 +26,7 @@ export default function Results({
   streak?: number;
   onPlay: () => void;
   onHome: () => void;
+  challenge?: FriendChallenge | null;
 }) {
   const [copied, setCopied] = useState(false);
   const [manual, setManual] = useState(false);
@@ -32,7 +37,8 @@ export default function Results({
     ? distances.reduce((a, d) => a + d, 0) / distances.length
     : null;
   async function share() {
-    const text = shareText(game, location.origin, streak);
+    track("share_button_clicked", { game: "terpguessr", mode: game.mode });
+    const text = shareText(game, location.origin + "/#terpguessr", streak);
     try {
       if (navigator.share) {
         await navigator.share({ title: "TerpGuessr", text });
@@ -40,6 +46,7 @@ export default function Results({
       }
       await navigator.clipboard.writeText(text);
       setCopied(true);
+      track("result_copied", { game: "terpguessr", mode: game.mode });
     } catch (e) {
       if ((e as Error).name !== "AbortError") setManual(true);
     }
@@ -135,6 +142,19 @@ export default function Results({
           <ArrowRight size={18} />
         </button>
       </div>
+      <SocialActions
+        card={{
+          title: game.mode === "daily" ? "TerpGuessr Daily" : "TerpGuessr",
+          subtitle: game.day,
+          score:
+            game.score.toLocaleString() +
+            " / " +
+            (game.rounds.length * 5000).toLocaleString(),
+          lines: [rank(game.score), `${streak}-day daily streak`],
+          url: location.origin + "/#terpguessr",
+        }}
+        challenge={challenge}
+      />
       {manual && (
         <div className="manual-share">
           <label htmlFor="share-text">Copy your results</label>

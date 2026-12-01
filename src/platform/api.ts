@@ -23,9 +23,11 @@ export const BACKUP_KEYS = [
   "campus-detective:stats:v1",
   "testudo-clicker:save:v1",
   "campus-games:reduced-motion",
+  "terp-arcade:daily:v1",
+  "terp-arcade:friends:v1",
 ];
 
-async function request<T>(
+export async function request<T>(
   path: string,
   {
     method = "GET",
@@ -47,6 +49,7 @@ async function request<T>(
       method,
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(8000),
     });
   } catch {
     throw new ApiError(0, "You appear to be offline.");
@@ -178,7 +181,13 @@ export async function submitTerpGuessr(
     },
   });
   if (result.accepted)
-    rememberPlacement("terpguessr", game.mode, game.day, result.rank, result.players);
+    rememberPlacement(
+      "terpguessr",
+      game.mode,
+      game.day,
+      result.rank,
+      result.players,
+    );
   scheduleBackup();
   return result;
 }
@@ -204,7 +213,13 @@ export async function submitDetective(
     },
   });
   if (result.accepted)
-    rememberPlacement("detective", game.mode, game.day, result.rank, result.players);
+    rememberPlacement(
+      "detective",
+      game.mode,
+      game.day,
+      result.rank,
+      result.players,
+    );
   scheduleBackup();
   return result;
 }

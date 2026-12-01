@@ -7,7 +7,7 @@ import type { GameRecord, RoundResult } from "../types";
 import type { CaseResult, Investigation } from "../detective/types";
 // .js extension: the server imports this file (via detective/logic) under
 // Node ESM, which needs explicit extensions.
-import { dailyNumber, modeInfo } from "../logic.js";
+import { dailyNumber, modeInfo, rank } from "../logic.js";
 
 export type ShareGame = "terpguessr" | "detective";
 export interface Placement {
@@ -104,7 +104,7 @@ export function shareText(
   url = typeof location === "undefined" ? "" : location.origin,
   streak = 0,
 ) {
-  return `🐢 TerpGuessr — ${modeInfo[game.mode].label}${game.mode === "daily" ? ` #${dailyNumber(game.day)}` : ""}\n\n${terpSquares(game.rounds)}\n\nScore: ${game.score.toLocaleString()}/${(game.rounds.length * 5000).toLocaleString()}\n\n${shareExtras("terpguessr", game, streak)}Think you know UMD better than me?\n${url}`;
+  return `🐢 TerpGuessr — ${modeInfo[game.mode].label}${game.mode === "daily" ? ` #${dailyNumber(game.day)}` : ""}\n\n${terpSquares(game.rounds)}\n\nScore: ${game.score.toLocaleString()}/${(game.rounds.length * 5000).toLocaleString()}\n${game.mode === "unlimited" ? "" : `Rank: ${rank(game.score)}\n`}\n${shareExtras("terpguessr", game, streak)}Think you know UMD better than me?\n${url}`;
 }
 
 export function caseRow(r: Pick<CaseResult, "solved" | "cluesUsed">) {

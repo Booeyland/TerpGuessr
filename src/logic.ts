@@ -117,6 +117,7 @@ export function selectLocations(
   locations: CampusLocation[],
   mode: Mode,
   day = easternDay(),
+  randomSource?: () => number,
 ) {
   const pool = locations.filter(
     (l) =>
@@ -125,7 +126,9 @@ export function selectLocations(
       (mode !== "hard" || l.difficulty === "hard"),
   );
   const random =
-    mode === "daily" ? seededRandom("terpguessr-v1-" + day) : Math.random;
+    mode === "daily"
+      ? seededRandom("terpguessr-v1-" + day)
+      : randomSource || Math.random;
   const sites = new Map<string, CampusLocation[]>();
   for (const photo of pool) {
     const key = photo.siteId || photo.id;

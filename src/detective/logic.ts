@@ -142,9 +142,12 @@ export function chooseMysteries(
   bank: Mystery[],
   mode: DetectiveMode,
   day = easternDay(),
+  randomSource?: () => number,
 ) {
   const random =
-    mode === "daily" ? seededRandom("campus-detective-v1-" + day) : Math.random;
+    mode === "daily"
+      ? seededRandom("campus-detective-v1-" + day)
+      : randomSource || Math.random;
   const pool = bank.filter(
     (m) => m.enabled && (mode !== "hard" || m.difficulty === "hard"),
   );

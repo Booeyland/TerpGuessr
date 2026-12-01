@@ -108,6 +108,18 @@ export default function Welcome({ onDone }: { onDone: () => void }) {
             </button>
             <button
               type="button"
+              className="guest-play"
+              onClick={() => {
+                saveProfile(
+                  createProfile("Guest" + crypto.randomUUID().slice(0, 8)),
+                );
+                onDone();
+              }}
+            >
+              Play as a guest
+            </button>
+            <button
+              type="button"
               className="text-button"
               onClick={() => {
                 setRestoring(true);

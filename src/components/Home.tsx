@@ -14,6 +14,7 @@ import {
 import type { Mode, PlayerStats } from "../types";
 import { countdown, modeInfo } from "../logic";
 import { activeStreak } from "../storage";
+import { track } from "../platform/analytics";
 const icons = {
   classic: Compass,
   daily: MapPin,
@@ -117,7 +118,10 @@ export default function Home({
                 key={m}
                 className={`mode-option ${m === mode ? "selected" : ""}`}
                 aria-pressed={m === mode}
-                onClick={() => setMode(m)}
+                onClick={() => {
+                  setMode(m);
+                  track("game_mode_selected", { game: "terpguessr", mode: m });
+                }}
               >
                 <Icon size={22} />
                 <span>{modeInfo[m].label}</span>

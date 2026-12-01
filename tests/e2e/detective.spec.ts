@@ -47,8 +47,10 @@ test("hub connects both games, shared settings and accessible instructions", asy
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
-  await expect(page).toHaveTitle(/TerpGuessr/);
-  await expect(page.getByRole("heading", { name: /One campus/ })).toBeVisible();
+  await expect(page).toHaveTitle(/Terp Arcade/);
+  await expect(
+    page.getByRole("heading", { name: /Your campus/ }),
+  ).toBeVisible();
   await page.screenshot({
     path: path.join(tmpdir(), "campus-games-hub.png"),
     fullPage: true,
@@ -69,7 +71,7 @@ test("hub connects both games, shared settings and accessible instructions", asy
   await expect(page.getByRole("dialog")).toContainText("1,000");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await page.getByRole("button", { name: "Game settings" }).click();
+  await page.getByRole("button", { name: "Settings", exact: true }).click();
   await page.getByLabel("Reduce animations").check();
   await page.reload();
   await expect(page.getByLabel("Reduce animations")).toBeChecked();
@@ -140,7 +142,7 @@ test("classic solves at all five clue levels, hides sealed text, saves recap and
   const share = await page.getByLabel("Copy spoiler-free results").inputValue();
   for (const r of saved.games[0].rounds) expect(share).not.toContain(r.answer);
   await page.reload();
-  await page.getByRole("button", { name: "My stats", exact: true }).click();
+  await page.getByRole("button", { name: "Profile", exact: true }).click();
   await expect(page.locator(".detective-stats-section")).toContainText(
     "15,000",
   );
@@ -230,20 +232,26 @@ test("speed expires at thirty seconds with zero; each next case gets a fresh tim
   await page.clock.fastForward(30000);
   await expect(page.locator(".case-reveal")).toContainText("5,000 points");
 });
-test("hard selects only hard cases; unlimited can save a single case; navigation confirms leaving", async ({
+test("hard selects only hard cases; navigation preserves the case; unlimited can save a single case", async ({
   page,
 }) => {
   await open(page, "Hard mode");
-  expect((await current(page)).difficulty).toBe("hard");
+  const firstCase = await current(page);
+  expect(firstCase.difficulty).toBe("hard");
   await page.getByRole("button", { name: "Games", exact: true }).click();
-  await expect(page.getByRole("dialog")).toContainText(
-    "Leave your current game?",
-  );
-  await page.getByRole("button", { name: "Keep playing", exact: true }).click();
+  await expect(page.locator(".detective-game")).toBeHidden();
+  await page
+    .getByRole("button", { name: "Continue Campus Detective", exact: true })
+    .click();
   await expect(page.locator(".detective-game")).toBeVisible();
-  await page.getByRole("button", { name: "Games", exact: true }).click();
-  await page.getByRole("button", { name: "Leave game", exact: true }).click();
-  await page.getByRole("button", { name: "Open a case", exact: true }).click();
+  expect((await current(page)).id).toBe(firstCase.id);
+  await page
+    .getByRole("button", { name: "Leave investigation", exact: true })
+    .click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Leave investigation", exact: true })
+    .click();
   await page.getByRole("button", { name: "Unlimited", exact: true }).click();
   await page.getByRole("button", { name: "Open a case", exact: true }).click();
   await answer(page, (await current(page)).answer);
@@ -283,9 +291,9 @@ test("local mystery editor create, aliases, reorder, preview, toggle, export, de
   await page
     .getByRole("button", { name: "Move clue 2 up", exact: true })
     .click();
-  await expect(page.getByRole('textbox',{name:"Clue 1 text", exact: true })).toHaveValue(
-    "Sourced test clue 2",
-  );
+  await expect(
+    page.getByRole("textbox", { name: "Clue 1 text", exact: true }),
+  ).toHaveValue("Sourced test clue 2");
   await page.getByRole("button", { name: "Save mystery", exact: true }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.locator(".mystery-list article")).toHaveCount(63);

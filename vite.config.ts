@@ -2,6 +2,7 @@ import { defineConfig, loadEnv, type Plugin, type ViteDevServer } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { PLATFORM } from "./src/platform/config";
 
 /**
  * Serves the same /api handlers as the Vercel Functions during `npm run dev`
@@ -17,9 +18,10 @@ function localApi(): Plugin {
       await server.ssrLoadModule("/server/store.ts");
     const store = storeFromEnv() || new MemoryStore();
     middleware = async (req, res, next) => {
-      const match = /^\/api\/(players|scores|leaderboard|save)(?:\?|$)/.exec(
-        req.url || "",
-      );
+      const match =
+        /^\/api\/(players|scores|leaderboard|save|daily|groups|referrals|admin)(?:\?|$)/.exec(
+          req.url || "",
+        );
       if (!match) return next();
       const chunks: Buffer[] = [];
       for await (const chunk of req) chunks.push(chunk as Buffer);
@@ -69,7 +71,26 @@ export default defineConfig(({ mode }) => {
     "KV_REST_API_TOKEN",
     "UPSTASH_REDIS_REST_URL",
     "UPSTASH_REDIS_REST_TOKEN",
+    "ARCADE_ADMIN_PLAYER_IDS",
+    "POSTHOG_PROJECT_ID",
+    "POSTHOG_PERSONAL_API_KEY",
+    "POSTHOG_API_HOST",
   ])
     if (env[key] && !process.env[key]) process.env[key] = env[key];
-  return { plugins: [react(), tailwindcss(), localApi()] };
+  return {
+    plugins: [
+      react(),
+      tailwindcss(),
+      localApi(),
+      {
+        name: "arcade-brand-metadata",
+        transformIndexHtml(html: string) {
+          return html
+            .replaceAll("__PLATFORM_NAME__", PLATFORM.name)
+            .replaceAll("__PLATFORM_URL__", PLATFORM.url)
+            .replaceAll("__PLATFORM_DESCRIPTION__", PLATFORM.description);
+        },
+      },
+    ],
+  };
 });

@@ -9,6 +9,7 @@ import {
   pushBackup,
   renamePlayer,
 } from "../platform/api";
+import { analyticsConsent, setAnalyticsConsent } from "../platform/analytics";
 
 function ProfileSettings() {
   const [profile, setProfile] = useState(loadProfile);
@@ -154,6 +155,7 @@ export default function Settings({
     readJSON("campus-games:reduced-motion", false),
   );
   const [notice, setNotice] = useState("");
+  const [consent, setConsent] = useState(analyticsConsent);
   return (
     <main className="settings-page page-enter">
       <h1>Make yourself at home.</h1>
@@ -185,6 +187,26 @@ export default function Settings({
         they're still here when you come back. Export your photo and mystery
         collections from the local editors to make a backup.
       </p>
+      <section className="settings-card">
+        <h2>Optional analytics</h2>
+        <p className="muted">
+          Help us understand which games work well. No session recordings or
+          player names are sent. You can play with analytics turned off.
+        </p>
+        <label className="checkbox-label">
+          <input
+            type="checkbox"
+            checked={consent === "accepted"}
+            onChange={(e) => {
+              const value = e.target.checked ? "accepted" : "declined";
+              setAnalyticsConsent(value);
+              setConsent(value);
+            }}
+          />
+          Allow optional usage analytics
+        </label>
+        <a href="#privacy">Read the privacy policy</a>
+      </section>
       {notice && <p role="status">{notice}</p>}
     </main>
   );
