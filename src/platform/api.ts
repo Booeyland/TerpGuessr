@@ -2,6 +2,7 @@ import type { GameRecord } from "../types";
 import type { Investigation } from "../detective/types";
 import type { ClickerState } from "../clicker/types";
 import { loadProfile, saveProfile, type Profile } from "./profile";
+import { rememberPlacement } from "./share";
 
 /**
  * Client for the optional leaderboard API (Vercel Functions + Upstash Redis).
@@ -156,6 +157,8 @@ export interface SubmitResult {
   score?: number;
   reason?: string;
   rank?: number | null;
+  /** How many players are on that board. */
+  players?: number | null;
 }
 
 export async function submitTerpGuessr(
@@ -174,6 +177,8 @@ export async function submitTerpGuessr(
       rounds: game.rounds.map((r) => ({ id: r.location.id, guess: r.guess })),
     },
   });
+  if (result.accepted)
+    rememberPlacement("terpguessr", game.mode, game.day, result.rank, result.players);
   scheduleBackup();
   return result;
 }
@@ -198,6 +203,8 @@ export async function submitDetective(
       })),
     },
   });
+  if (result.accepted)
+    rememberPlacement("detective", game.mode, game.day, result.rank, result.players);
   scheduleBackup();
   return result;
 }

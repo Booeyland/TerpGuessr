@@ -162,6 +162,7 @@ describe("TerpGuessr scores", () => {
     expect(first.data.score).toBeGreaterThan(22000);
     expect(first.data.score).toBeLessThan(25000);
     expect(first.data.rank).toBe(1);
+    expect(first.data.players).toBe(1);
     const again = await call("scores", {
       auth: code,
       body: {

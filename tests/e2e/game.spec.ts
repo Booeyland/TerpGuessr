@@ -184,6 +184,24 @@ test("daily is consistent across browsers and practice does not duplicate scores
   );
   expect(s.games).toHaveLength(1);
   expect(s.streak).toBe(1);
+  // The homepage offers one message covering today's dailies.
+  await page.goto("/");
+  await page.evaluate(() => {
+    const w = window as unknown as { shared?: ShareData };
+    Object.defineProperty(navigator, "share", {
+      configurable: true,
+      value: async (data: ShareData) => {
+        w.shared = data;
+      },
+    });
+  });
+  await page.getByRole("button", { name: "Share today's results" }).click();
+  const shared = await page.evaluate(
+    () => (window as unknown as { shared?: ShareData }).shared?.text || "",
+  );
+  expect(shared).toContain("UMD campus dailies #");
+  expect(shared).toMatch(/📍 TerpGuessr [🟩🟨🟧🟥]{5}/u);
+  expect(shared).not.toContain("Detective");
 });
 test("speed run expiry submits zero without a pin, latest placed pin is used", async ({
   page,

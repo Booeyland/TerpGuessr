@@ -1,4 +1,5 @@
 import { easternDay, seededRandom, shuffle, dailyNumber } from "../logic.js";
+import { caseRow, shareExtras } from "../platform/share.js";
 import type {
   CaseState,
   CaseResult,
@@ -179,11 +180,8 @@ export function summarizeInvestigation(game: Investigation) {
 export function shareInvestigation(
   game: Investigation,
   url = typeof location === "undefined" ? "" : location.origin,
+  streak = 0,
 ) {
-  const lines = game.rounds.map((r) =>
-    r.solved
-      ? "🟨".repeat(r.cluesUsed - 1) + "🟩" + "⬛".repeat(5 - r.cluesUsed)
-      : "🟥🟥🟥🟥🟥",
-  );
-  return `🔎 Campus Detective — ${MODES[game.mode].label}${game.mode === "daily" ? " #" + dailyNumber(game.day) : ""}\n\n${lines.join("\n")}\n\n${game.mode === "daily" ? (game.rounds[0]?.solved ? `Solved in ${game.rounds[0].cluesUsed}/5 clues` : "Case unsolved") + "\n" : ""}${game.score.toLocaleString()}/${(game.rounds.length * 5000).toLocaleString()} points\n\nThink you know UMD better than me?\n${url}`;
+  const lines = game.rounds.map(caseRow);
+  return `🔎 Campus Detective — ${MODES[game.mode].label}${game.mode === "daily" ? " #" + dailyNumber(game.day) : ""}\n\n${lines.join("\n")}\n\n${game.mode === "daily" ? (game.rounds[0]?.solved ? `Solved in ${game.rounds[0].cluesUsed}/5 clues` : "Case unsolved") + "\n" : ""}${game.score.toLocaleString()}/${(game.rounds.length * 5000).toLocaleString()} points\n\n${shareExtras("detective", game, streak)}Think you know UMD better than me?\n${url}`;
 }

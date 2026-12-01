@@ -4,6 +4,10 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   timeout: 45000,
+  // On GitHub Actions: retry once to absorb slow shared runners, and fail if a
+  // stray test.only was committed.
+  retries: process.env.CI ? 1 : 0,
+  forbidOnly: !!process.env.CI,
   use: {
     baseURL: "http://127.0.0.1:5173",
     viewport: { width: 1440, height: 1000 },
@@ -12,7 +16,7 @@ export default defineConfig({
   webServer: {
     command: "npm run dev -- --port 5173",
     url: "http://127.0.0.1:5173",
-    reuseExistingServer: true,
+    reuseExistingServer: !process.env.CI,
     timeout: 30000,
   },
 });

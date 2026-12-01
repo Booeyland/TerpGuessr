@@ -1719,3 +1719,27 @@
     gap: 10px;
   }
 }
+
+/* Homepage: combined daily share */
+.hub-recap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 0 0 24px;
+}
+.hub-recap > button {
+  width: auto;
+}
+.hub-recap small {
+  color: var(--muted);
+}
+.hub-recap .manual-share {
+  flex-basis: 100%;
+  margin: 4px 0 0;
+  display: grid;
+  gap: 6px;
+}
+.hub-recap .manual-share textarea {
+  min-height: 170px;
+}

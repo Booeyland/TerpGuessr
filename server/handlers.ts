@@ -271,11 +271,15 @@ async function scores(req: Request, store: Store, now: number) {
     board = `lb:${p}:best`;
     await store.pipeline([["ZADD", board, "GT", verified.score, player.id]]);
   }
-  const [rank] = await store.pipeline([["ZREVRANK", board, player.id]]);
+  const [rank, players] = await store.pipeline([
+    ["ZREVRANK", board, player.id],
+    ["ZCARD", board],
+  ]);
   return json({
     accepted: true,
     score: verified.score,
     rank: rank === null ? null : Number(rank) + 1,
+    players: Number(players) || null,
   });
 }
 

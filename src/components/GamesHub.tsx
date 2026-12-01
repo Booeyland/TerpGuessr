@@ -1,4 +1,13 @@
-import { ArrowRight, Search, Flame, Trophy, ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import {
+  ArrowRight,
+  Search,
+  Flame,
+  Trophy,
+  ArrowUpRight,
+  Share2,
+  Check,
+} from "lucide-react";
 import type { PlayerStats } from "../types";
 import { loadDetectiveStats, dayStreak } from "../detective/storage";
 import { activeStreak, dailyHistory } from "../storage";
@@ -6,6 +15,32 @@ import { readClickerSnapshot } from "../clicker/summary";
 import { TestudoArt } from "../clicker/components/art";
 import type { Profile } from "../platform/profile";
 import { BoardTable, useLeaderboard } from "./Leaderboard";
+import { dailyRecap, shareOrCopy } from "../platform/share";
+
+function DailyRecap({ text }: { text: string }) {
+  const [status, setStatus] = useState<"" | "copied" | "failed">("");
+  return (
+    <div className="hub-recap">
+      <button
+        className="primary"
+        onClick={async () => {
+          const r = await shareOrCopy("UMD campus dailies", text);
+          setStatus(r === "copied" ? "copied" : r === "failed" ? "failed" : "");
+        }}
+      >
+        {status === "copied" ? <Check size={18} /> : <Share2 size={18} />}
+        {status === "copied" ? "Copied to clipboard" : "Share today's results"}
+      </button>
+      <small>Both dailies in one message, with your leaderboard places.</small>
+      {status === "failed" && (
+        <label className="manual-share">
+          Copy your results
+          <textarea readOnly rows={8} value={text} />
+        </label>
+      )}
+    </div>
+  );
+}
 
 function HubLeaderboard({ onOpen }: { onOpen: () => void }) {
   const { data, error, loading } = useLeaderboard("tg-daily");
@@ -51,6 +86,16 @@ export default function GamesHub({
   const detective = loadDetectiveStats();
   const clicker = readClickerSnapshot();
   const days = [...detective.dailyDays, ...dailyHistory(stats)];
+  const recap = dailyRecap({
+    day,
+    terp:
+      stats.games.find((g) => g.mode === "daily" && g.day === day) || null,
+    detective:
+      detective.games.find((g) => g.mode === "daily" && g.day === day) ||
+      null,
+    streak: dayStreak(days, day),
+    url: location.origin,
+  });
   return (
     <main className="games-hub page-enter">
       <div className="hub-heading">
@@ -149,6 +194,7 @@ export default function GamesHub({
           <small>Games saved on this device</small>
         </span>
       </section>
+      {recap && <DailyRecap text={recap} />}
       <HubLeaderboard onOpen={onLeaderboard} />
       <p className="hub-note">
         Your scores. Your campus story. Saved on this device and backed up to

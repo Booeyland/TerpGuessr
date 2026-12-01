@@ -31,6 +31,7 @@ import {
 } from "./logic";
 import { bundledMysteries } from "./bank";
 import { submitDetective } from "../platform/api";
+import { placeText } from "../platform/share";
 import {
   DETECTIVE_KEYS,
   loadDetectiveStats,
@@ -283,7 +284,7 @@ export default function Detective({
             if (r)
               setRanked(
                 r.accepted
-                  ? `Leaderboard: ${r.score?.toLocaleString()} points${r.rank ? ` · #${r.rank} ${game.mode === "daily" ? "today" : "all-time"}` : ""}.`
+                  ? `Leaderboard: ${r.score?.toLocaleString()} points${r.rank ? ` · ${placeText({ rank: r.rank, players: r.players ?? null })} ${game.mode === "daily" ? "today" : "all-time"}` : ""}.`
                   : r.reason || "",
               );
           })
@@ -313,7 +314,11 @@ export default function Detective({
   }
   async function share() {
     if (!finished) return;
-    const text = shareInvestigation(finished, location.origin + "/#detective");
+    const text = shareInvestigation(
+      finished,
+      location.origin + "/#detective",
+      dayStreak(stats.dailyDays, finished.day),
+    );
     try {
       if (navigator.share) {
         await navigator.share({ title: "Campus Detective", text });

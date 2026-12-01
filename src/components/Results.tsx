@@ -1,27 +1,16 @@
 import { useState } from "react";
 import { ArrowRight, Share2, Trophy, Copy, Check } from "lucide-react";
 import type { GameRecord } from "../types";
-import { dailyNumber, formatDistance, modeInfo, rank } from "../logic";
+import { formatDistance, modeInfo, rank } from "../logic";
 import CampusMap from "./CampusMap";
-export function shareText(game: GameRecord, url = location.origin) {
-  const squares = game.rounds
-    .map((r) =>
-      r.score >= 4000
-        ? "🟩"
-        : r.score >= 2500
-          ? "🟨"
-          : r.score >= 1000
-            ? "🟧"
-            : "🟥",
-    )
-    .join("");
-  return `🐢 TerpGuessr — ${modeInfo[game.mode].label}${game.mode === "daily" ? ` #${dailyNumber(game.day)}` : ""}\n\n${squares}\n\nScore: ${game.score.toLocaleString()}/${(game.rounds.length * 5000).toLocaleString()}\n\nThink you know UMD better than me?\n${url}`;
-}
+import { shareText } from "../platform/share";
+export { shareText };
 export default function Results({
   game,
   isBest,
   practice,
   leaderboardNote = "",
+  streak = 0,
   onPlay,
   onHome,
 }: {
@@ -29,6 +18,8 @@ export default function Results({
   isBest: boolean;
   practice: boolean;
   leaderboardNote?: string;
+  /** Current daily streak, added to daily share text. */
+  streak?: number;
   onPlay: () => void;
   onHome: () => void;
 }) {
@@ -41,7 +32,7 @@ export default function Results({
     ? distances.reduce((a, d) => a + d, 0) / distances.length
     : null;
   async function share() {
-    const text = shareText(game);
+    const text = shareText(game, location.origin, streak);
     try {
       if (navigator.share) {
         await navigator.share({ title: "TerpGuessr", text });
@@ -150,7 +141,7 @@ export default function Results({
           <textarea
             id="share-text"
             readOnly
-            value={shareText(game)}
+            value={shareText(game, location.origin, streak)}
             onFocus={(e) => e.target.select()}
           />
           <button onClick={() => setManual(false)}>

@@ -8,11 +8,13 @@ import GamesHub from "./components/GamesHub";
 import Welcome from "./components/Welcome";
 import { loadProfile, PROFILE_EVENT } from "./platform/profile";
 import { ensureRegistered, submitTerpGuessr } from "./platform/api";
+import { placeText } from "./platform/share";
 import data from "./locations.json";
 import type { CampusLocation, GameRecord, Mode, RoundResult } from "./types";
 import { easternDay, selectLocations } from "./logic";
 import { DATASET_REVISION } from "./locationRevision";
 import {
+  activeStreak,
   KEYS,
   loadDaily,
   loadLocations,
@@ -267,7 +269,7 @@ function AppContent() {
             if (!r) return;
             setRanked(
               r.accepted
-                ? `Leaderboard: ${r.score?.toLocaleString()} points${r.rank ? ` · #${r.rank} ${game.mode === "daily" ? "today" : "all-time"}` : ""}.`
+                ? `Leaderboard: ${r.score?.toLocaleString()} points${r.rank ? ` · ${placeText({ rank: r.rank, players: r.players ?? null })} ${game.mode === "daily" ? "today" : "all-time"}` : ""}.`
                 : r.reason || "",
             );
           })
@@ -440,6 +442,7 @@ function AppContent() {
               isBest={isBest}
               practice={session.practice}
               leaderboardNote={ranked}
+              streak={activeStreak(stats, record.day)}
               onPlay={() => start(session.mode)}
               onHome={() => setView("home")}
             />
