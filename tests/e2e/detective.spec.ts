@@ -2,7 +2,7 @@ import { seedProfile } from "./profile";
 import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import type { Mystery } from "../../src/detective/types";
-const bundledMysteries: Mystery[] = ["a", "b"].flatMap((part) =>
+const bundledMysteries: Mystery[] = ["a", "b", "c"].flatMap((part) =>
   JSON.parse(readFileSync(`src/detective/data-${part}.json`, "utf8")),
 );
 import { chooseMysteries } from "../../src/detective/logic";
@@ -257,7 +257,7 @@ test("local mystery editor create, aliases, reorder, preview, toggle, export, de
   page,
 }) => {
   await page.goto("/#mysteries");
-  await expect(page.locator(".mystery-list article")).toHaveCount(50);
+  await expect(page.locator(".mystery-list article")).toHaveCount(62);
   await page.getByRole("button", { name: "Add mystery", exact: true }).click();
   await page
     .getByLabel("Correct answer", { exact: true })
@@ -288,7 +288,7 @@ test("local mystery editor create, aliases, reorder, preview, toggle, export, de
   );
   await page.getByRole("button", { name: "Save mystery", exact: true }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(page.locator(".mystery-list article")).toHaveCount(51);
+  await expect(page.locator(".mystery-list article")).toHaveCount(63);
   await page
     .getByRole("button", {
       name: "Edit mystery Test Campus Corner",
@@ -335,11 +335,11 @@ test("local mystery editor create, aliases, reorder, preview, toggle, export, de
     })
     .click();
   await page.getByRole("button", { name: "Confirm mystery change" }).click();
-  await expect(page.locator(".mystery-list article")).toHaveCount(50);
+  await expect(page.locator(".mystery-list article")).toHaveCount(62);
   await page.getByLabel("Import mystery database").setInputFiles(file);
   await page.getByRole("button", { name: "Confirm mystery change" }).click();
   await page.reload();
-  await expect(page.locator(".mystery-list article")).toHaveCount(51);
+  await expect(page.locator(".mystery-list article")).toHaveCount(63);
 });
 test("mobile and keyboard autocomplete fit without overflow and sealed clues contain no answer hints", async ({
   page,

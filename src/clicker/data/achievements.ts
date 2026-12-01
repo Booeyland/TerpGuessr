@@ -41,7 +41,10 @@ const lifetime: [number, string][] = [
   [1e18, "Endowment Envy"],
   [1e21, "Shell Shock"],
   [1e24, "Bronze Age"],
+  [1e27, "Galactic Endowment"],
   [1e30, "Beyond Numbers"],
+  [1e33, "Decillion Devotion"],
+  [1e36, "Turtle Singularity"],
 ];
 const clicks: [number, string][] = [
   [1, "Fear the Turtle"],
@@ -50,6 +53,7 @@ const clicks: [number, string][] = [
   [10000, "Carpal Tunnel Terp"],
   [50000, "Bronze Fingertips"],
   [100000, "The Nose Knows"],
+  [250000, "Bronze Legend"],
 ];
 const cps: [number, string][] = [
   [10, "Trickle of Tribute"],
@@ -60,6 +64,8 @@ const cps: [number, string][] = [
   [1e9, "Billion a Second"],
   [1e12, "Trillion a Second"],
   [1e15, "Relativistic Reverence"],
+  [1e18, "Quintillion Quota"],
+  [1e21, "Sextillion Shrine"],
 ];
 const enrolled: Record<GeneratorId, [string, string]> = {
   freshman: ["Welcome Week", "Campus Tour Guide"],
@@ -78,6 +84,25 @@ const enrolled: Record<GeneratorId, [string, string]> = {
   space: ["Liftoff", "Interplanetary Terp"],
   interdim: ["Rift Opened", "Multiverse Manager"],
 };
+/** Names for owning 200 of a generator. */
+const twoHundred: Record<GeneratorId, string> = {
+  freshman: "Orientation Overflow",
+  sleepy: "The Undead Shift",
+  study: "Standing Room Only",
+  dining: "Endless Buffet",
+  restaurant: "Route 1, Every Address",
+  org: "Five Hundred Group Chats",
+  frat: "The Whole Row",
+  business: "Fortune 200",
+  dots: "Citation Nation",
+  admin: "Committee of the Whole",
+  factory: "Bronze Belt",
+  alumni: "Reunion That Never Ends",
+  lab: "Peer-Reviewed Empire",
+  space: "Galactic Campus",
+  interdim: "Every Possible Testudo",
+};
+const reversed = (n: number) => String(n).split("").reverse().join("");
 const totalOwned = (s: ClickerState) =>
   Object.values(s.generators).reduce((t, n) => t + n, 0);
 
@@ -124,6 +149,14 @@ export const ACHIEVEMENTS: AchievementDef[] = [
       (s) => s.generators[g.id] >= 100,
     ),
   ]),
+  ...GENERATORS.map((g) =>
+    a(
+      `own-${g.id}-200`,
+      twoHundred[g.id],
+      `Own 200 ${g.plural}.`,
+      (s) => s.generators[g.id] >= 200,
+    ),
+  ),
   a(
     "diversified",
     "Diversified Portfolio",
@@ -133,37 +166,67 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   a("monopoly", "Maryland Monopoly", "Own 100 of every generator.", (s) =>
     Object.values(s.generators).every((n) => n >= 100),
   ),
-  ...[100, 500, 1000].map((n, i) =>
+  ...[100, 500, 1000, 2000, 3000].map((n, i) =>
     a(
       `gens-${n}`,
-      ["Growing Campus", "Sprawling Campus", "Megaversity"][i],
+      [
+        "Growing Campus",
+        "Sprawling Campus",
+        "Megaversity",
+        "Campus Continent",
+        "Planetary Campus",
+      ][i],
       `Own ${n} generators at once.`,
       (s) => totalOwned(s) >= n,
     ),
   ),
-  ...[10, 25, 50, 100].map((n, i) =>
+  ...[10, 25, 50, 100, 150, 200].map((n, i) =>
     a(
       `upgrades-${n}`,
-      ["Course Load", "Double Major", "Triple Major", "Degree Collector"][i],
+      [
+        "Course Load",
+        "Double Major",
+        "Triple Major",
+        "Degree Collector",
+        "Lifelong Learner",
+        "The Whole Course Catalog",
+      ][i],
       `Buy ${n} upgrades in total.`,
       (s) => s.upgradesBought >= n,
     ),
   ),
   a("choice-made", "Declared", "Make your first exclusive choice.", (s) =>
-    s.upgrades.some((u) => /^(major|housing|path)-/.test(u)),
+    s.upgrades.some((u) => /^(major|housing|path|capstone)-/.test(u)),
   ),
-  ...[1, 7, 27, 77].map((n, i) =>
+  a(
+    "capstone",
+    "Capstone Complete",
+    "Choose a capstone project.",
+    (s) => s.upgrades.some((u) => u.startsWith("capstone-")),
+  ),
+  ...[1, 7, 27, 77, 177].map((n, i) =>
     a(
       `golden-${n}`,
-      ["Golden Opportunity", "Lucky Seven", "Gilded Turtle", "Golden Era"][i],
+      [
+        "Golden Opportunity",
+        "Lucky Seven",
+        "Gilded Turtle",
+        "Golden Era",
+        "Gold Standard",
+      ][i],
       `Click ${n === 1 ? "your first Golden Testudo" : n + " Golden Testudos"}.`,
       (s) => s.goldenClicked >= n,
     ),
   ),
-  ...[1, 10, 50].map((n, i) =>
+  ...[1, 10, 50, 100].map((n, i) =>
     a(
       `events-${n}`,
-      ["Breaking News", "Campus Regular", "Seen It All Before"][i],
+      [
+        "Breaking News",
+        "Campus Regular",
+        "Seen It All Before",
+        "Campus Historian",
+      ][i],
       `Experience ${n === 1 ? "a campus event" : n + " campus events"}.`,
       (s) => s.eventsSeen >= n,
     ),
@@ -193,7 +256,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
       (c) => c.rarity === "mythical" && s.collectibles.includes(c.id),
     ),
   ),
-  ...[1, 3, 10, 25].map((n, i) =>
+  ...[1, 3, 10, 25, 50].map((n, i) =>
     a(
       `grad-${n}`,
       [
@@ -201,6 +264,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
         "Double Degree",
         "Professional Student",
         "Eternal Undergrad",
+        "Emeritus",
       ][i],
       n === 1 ? "Graduate for the first time." : `Graduate ${n} times.`,
       (s) => s.graduations >= n,
@@ -271,6 +335,34 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     "Penny Pincher",
     "Hold 1 million offerings with no generators.",
     (s) => !!s.flags.pennyPincher,
+    true,
+  ),
+  a(
+    "answer-42",
+    "The Answer",
+    "Own exactly 42 Lost Freshmen.",
+    (s) => s.generators.freshman === 42,
+    true,
+  ),
+  a(
+    "palindrome",
+    "Racecar",
+    "Reach a palindromic click count of at least 10,001.",
+    (s) => s.clicks >= 10001 && String(s.clicks) === reversed(s.clicks),
+    true,
+  ),
+  a(
+    "balanced",
+    "Perfectly Balanced",
+    "Own the same number (at least 10) of every generator.",
+    (s) => {
+      const counts = Object.values(s.generators);
+      return (
+        counts.length > 0 &&
+        counts[0] >= 10 &&
+        counts.every((n) => n === counts[0])
+      );
+    },
     true,
   ),
   a(

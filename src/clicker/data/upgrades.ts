@@ -2,11 +2,13 @@ import type { GeneratorId, UpgradeDef } from "../types";
 import { GEN } from "./generators";
 
 /**
- * Generator upgrades: each generator has five tiers that unlock when you own
+ * Generator upgrades: each generator has seven tiers that unlock when you own
  * TIER_OWNED of it, cost baseCost × TIER_COST, and multiply it by the tier value.
+ * Tiers six and seven (LATE_TIERS) stretch the late game; each costs less than
+ * the generator purchase that unlocks it.
  */
-const TIER_OWNED = [1, 10, 25, 50, 100];
-const TIER_COST = [10, 50, 500, 50000, 5000000];
+const TIER_OWNED = [1, 10, 25, 50, 100, 150, 200];
+const TIER_COST = [10, 50, 500, 50000, 5000000, 5e8, 5e11];
 
 const TIERS: Record<GeneratorId, [string, string][]> = {
   freshman: [
@@ -116,10 +118,74 @@ const TIERS: Record<GeneratorId, [string, string][]> = {
   ],
 };
 
+
+const LATE_TIERS: Record<GeneratorId, [string, string][]> = {
+  freshman: [
+    ["Transfer Credit Audit", "Turns out the shortcut was a class."],
+    ["Fifth-Year Wisdom", "Knows every building. Still takes the long way."],
+  ],
+  sleepy: [
+    ["Nap Map", "Every couch on campus, ranked by comfort."],
+    ["Lucid Lecturing", "Attending class from inside a dream."],
+  ],
+  study: [
+    ["Silent Floor Treaty", "Whispering is now a misdemeanor."],
+    ["Spaced Repetition Shrine", "Review the nose. Review it again."],
+  ],
+  dining: [
+    ["Brunch Rotation", "Waffles on Sunday, every day."],
+    ["Five-Star Stir-Fry", "The line is the review."],
+  ],
+  restaurant: [
+    ["Route 1 Food Hall", "Every cuisine, one turtle."],
+    ["Midnight Menu", "Served exclusively after the library closes."],
+  ],
+  org: [
+    ["Constitution Amendment", "Article IV, Section 2: offerings."],
+    ["Org of Orgs", "A club for presidents of clubs."],
+  ],
+  frat: [
+    ["Charity Car Wash", "Even the turtle gets a rinse."],
+    ["Century-Old Composite Photo", "Everyone is making the same face."],
+  ],
+  business: [
+    ["Shark Tank Pitch", "Asking for one offering for 10% of the turtle."],
+    ["Turtle Index Fund", "Low fees. High shell."],
+  ],
+  dots: [
+    ["Zone Rezoning", "Every zone is now Zone Turtle."],
+    ["Retroactive Citations", "Ticketed for parking in 2009."],
+  ],
+  admin: [
+    ["Task Force Review", "Recommends forming a task force."],
+    ["Policy on Policies", "Section 1.1: see Section 1.1."],
+  ],
+  factory: [
+    ["Robot Polishers", "Programmed to rub, gently."],
+    ["Lights-Out Foundry", "Even the night shift went home."],
+  ],
+  alumni: [
+    ["Legacy Admissions Mixer", "Everyone's parent also rubbed the nose."],
+    ["Lifetime Membership Gala", "Black tie, bronze cufflinks."],
+  ],
+  lab: [
+    ["Replication Study", "The offerings were reproducible."],
+    ["Grand Unified Grant", "Funding for the theory of everything turtle."],
+  ],
+  space: [
+    ["Asteroid Mining Rights", "Every rock is a potential offering."],
+    ["Dyson Shell", "A shell around the sun. Naturally."],
+  ],
+  interdim: [
+    ["Timeline Merger", "Every Testudo, one nose."],
+    ["Omniversity", "Enrollment: everyone, everywhere, always."],
+  ],
+};
+
 const generatorUpgrades: UpgradeDef[] = (
   Object.keys(TIERS) as GeneratorId[]
 ).flatMap((gen) =>
-  TIERS[gen].map(([name, flavor], tier) => ({
+  [...TIERS[gen], ...LATE_TIERS[gen]].map(([name, flavor], tier) => ({
     id: `${gen}-${tier + 1}`,
     name,
     flavor,
@@ -345,6 +411,46 @@ const globalUpgrades: UpgradeDef[] = [
     { collectibles: 25 },
     [{ type: "collectible-mult", value: 1.5 }],
   ],
+  [
+    "bicentennial-campaign",
+    "Bicentennial Campaign",
+    "A fictional fundraising drive with a very real thermometer chart.",
+    5e21,
+    { runEarned: 2e21 },
+    [{ type: "global-mult", value: 1.25 }],
+  ],
+  [
+    "statue-every-quad",
+    "A Statue in Every Quad",
+    "Nose-rubbing, now within a two-minute walk of everywhere.",
+    5e23,
+    { runEarned: 2e23 },
+    [{ type: "global-mult", value: 1.25 }],
+  ],
+  [
+    "fear-the-galaxy",
+    "Fear the Galaxy",
+    "The chant now reaches neighboring star systems.",
+    5e25,
+    { runEarned: 2e25 },
+    [{ type: "global-mult", value: 1.3 }],
+  ],
+  [
+    "shell-corporation",
+    "Shell Corporation",
+    "Fully legitimate. Entirely turtle-owned.",
+    5e28,
+    { runEarned: 2e28 },
+    [{ type: "global-mult", value: 1.3 }],
+  ],
+  [
+    "eternal-endowment",
+    "Eternal Endowment",
+    "Interest compounds faster than tuition.",
+    5e31,
+    { runEarned: 2e31 },
+    [{ type: "global-mult", value: 1.5 }],
+  ],
 ].map(([id, name, flavor, cost, req, effects]) => ({
   id: id as string,
   name: name as string,
@@ -489,6 +595,46 @@ const synergyUpgrades: UpgradeDef[] = [
     "space",
     0.01,
   ),
+  synergy(
+    "midnight-snack",
+    "Midnight Snack Run",
+    "Sleep-deprived students keep the dining halls busy.",
+    "dining",
+    "sleepy",
+    0.01,
+  ),
+  synergy(
+    "rush-recruiting",
+    "Rush Recruiting",
+    "Every chapter has a consulting club pipeline.",
+    "business",
+    "frat",
+    0.01,
+  ),
+  synergy(
+    "ticket-foundry",
+    "Ticket Foundry",
+    "Citations are now cast in bronze.",
+    "factory",
+    "dots",
+    0.01,
+  ),
+  synergy(
+    "legacy-chapters",
+    "Legacy Chapters",
+    "Brothers and sisters become very loyal alumni.",
+    "alumni",
+    "frat",
+    0.01,
+  ),
+  synergy(
+    "nap-and-review",
+    "Nap-and-Review Method",
+    "Studies show the nap was part of studying.",
+    "study",
+    "sleepy",
+    0.01,
+  ),
 ];
 
 /**
@@ -573,6 +719,33 @@ const choiceUpgrades: UpgradeDef[] = [
     "path",
     [{ type: "gen-cost", value: 0.85 }],
   ],
+  [
+    "capstone-thesis",
+    "Senior Thesis",
+    "All production +50%.",
+    1e18,
+    "capstone",
+    [{ type: "global-mult", value: 1.5 }],
+  ],
+  [
+    "capstone-honors",
+    "Honors Capstone",
+    "Each click also adds 5% of your offerings per second.",
+    1e18,
+    "capstone",
+    [{ type: "click-cps", value: 0.05 }],
+  ],
+  [
+    "capstone-fellowship",
+    "Research Fellowship",
+    "Collectible bonuses +50% and Golden Testudos 20% more often.",
+    1e18,
+    "capstone",
+    [
+      { type: "collectible-mult", value: 1.5 },
+      { type: "golden-freq", value: 1.2 },
+    ],
+  ],
 ].map(([id, name, flavor, cost, exclusive, effects]) => ({
   id: id as string,
   name: name as string,
@@ -597,4 +770,5 @@ export const EXCLUSIVE_LABEL: Record<string, string> = {
   major: "Choose your major",
   housing: "Choose your housing",
   path: "Choose your path",
+  capstone: "Choose your capstone",
 };

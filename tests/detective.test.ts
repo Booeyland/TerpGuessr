@@ -126,9 +126,9 @@ describe("case progression and scoring", () => {
   });
 });
 describe("answer matching and catalog", () => {
-  it("has fifty distinct researched cases and 250 distinct per-case clues", () => {
-    expect(validateMysteries(bundledMysteries)).toHaveLength(50);
-    expect(new Set(bundledMysteries.map((x) => x.answer)).size).toBe(50);
+  it("has sixty-two distinct researched cases and 310 distinct per-case clues", () => {
+    expect(validateMysteries(bundledMysteries)).toHaveLength(62);
+    expect(new Set(bundledMysteries.map((x) => x.answer)).size).toBe(62);
     expect(
       bundledMysteries.filter((x) => x.difficulty === "hard").length,
     ).toBeGreaterThanOrEqual(5);
@@ -175,7 +175,7 @@ describe("answer matching and catalog", () => {
       if (mode === "hard")
         expect(cases.every((c) => c.difficulty === "hard")).toBe(true);
     }
-    expect(chooseMysteries(bundledMysteries, "unlimited")).toHaveLength(50);
+    expect(chooseMysteries(bundledMysteries, "unlimited")).toHaveLength(62);
     expect(chooseMysteries(bundledMysteries, "daily")).toHaveLength(1);
   });
   it("handles Eastern midnight and both DST transitions", () => {
@@ -247,8 +247,8 @@ describe("results, achievements, streaks and persistence", () => {
         "encyclopedia",
       ]),
     );
-    expect(s.uniqueSolved).toHaveLength(50);
-    expect(s.solved).toBe(100);
+    expect(s.uniqueSolved).toHaveLength(62);
+    expect(s.solved).toBe(124);
   });
   it("daily is counted once per date and seven consecutive days unlock dedication", () => {
     let s = blankDetectiveStats();
@@ -279,10 +279,10 @@ describe("results, achievements, streaks and persistence", () => {
   it("stats and JSON collection survive storage without overwriting TerpGuessr", () => {
     localStorage.setItem("terpguessr:stats:v1", "old-save");
     expect(saveMysteries(bundledMysteries)).toBe(true);
-    expect(loadMysteries([])).toHaveLength(50);
+    expect(loadMysteries([])).toHaveLength(62);
     expect(
       validateMysteries(JSON.parse(exportMysteries(bundledMysteries))),
-    ).toHaveLength(50);
+    ).toHaveLength(62);
     const s = recordInvestigation(blankDetectiveStats(), game());
     writeJSON(DETECTIVE_KEYS.stats, s);
     expect(loadDetectiveStats()).toEqual(s);
@@ -299,10 +299,10 @@ describe("results, achievements, streaks and persistence", () => {
       { point: { lat: 0, lng: 0 } },
     ])
       expect(() => saveMysteries([{ ...m, ...patch }])).toThrow();
-    expect(loadMysteries([])).toHaveLength(50);
+    expect(loadMysteries([])).toHaveLength(62);
     localStorage.setItem(DETECTIVE_KEYS.stats, "{broken");
     expect(loadDetectiveStats()).toEqual(blankDetectiveStats());
     localStorage.setItem(DETECTIVE_KEYS.mysteries, "{broken");
-    expect(loadMysteries(bundledMysteries)).toHaveLength(50);
+    expect(loadMysteries(bundledMysteries)).toHaveLength(62);
   });
 });

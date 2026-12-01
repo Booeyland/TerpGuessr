@@ -187,6 +187,47 @@ describe("clicking and buying", () => {
       false,
     );
   });
+
+  it("adds late tiers and a capstone choice", () => {
+    for (const g of GENERATORS) {
+      const t6 = UPGRADE[`${g.id}-6`];
+      const t7 = UPGRADE[`${g.id}-7`];
+      expect(t6.req).toEqual({ owned: [g.id, 150] });
+      expect(t7.req).toEqual({ owned: [g.id, 200] });
+      // Each late tier costs less than the purchase that unlocks it.
+      expect(t6.cost).toBeLessThan(g.baseCost * PRICE_GROWTH ** 149);
+      expect(t7.cost).toBeLessThan(g.baseCost * PRICE_GROWTH ** 199);
+    }
+    const s = fresh();
+    s.offerings = D(1e19);
+    s.runEarned = D(1e18);
+    expect(buyUpgrade(s, "capstone-thesis", computeRates(s, T0), T0)).toBe(
+      true,
+    );
+    expect(upgradeStatus(s, UPGRADE["capstone-honors"])).toBe("excluded");
+  });
+
+  it("links every event collectible to a real event", () => {
+    const ids = new Set(EVENTS.map((e) => e.id));
+    for (const c of COLLECTIBLES)
+      if ("event" in c.unlock) expect(ids.has(c.unlock.event), c.id).toBe(true);
+  });
+
+  it("checks the state-based secret achievements", () => {
+    const s = fresh();
+    const get = (id: string) => ACHIEVEMENTS.find((x) => x.id === id)!;
+    const r = computeRates(s, T0);
+    s.generators.freshman = 42;
+    expect(get("answer-42").check(s, r)).toBe(true);
+    s.clicks = 12321;
+    expect(get("palindrome").check(s, r)).toBe(true);
+    s.clicks = 12345;
+    expect(get("palindrome").check(s, r)).toBe(false);
+    for (const g of GENERATORS) s.generators[g.id] = 10;
+    expect(get("balanced").check(s, r)).toBe(true);
+    s.generators.freshman = 11;
+    expect(get("balanced").check(s, r)).toBe(false);
+  });
 });
 
 describe("time, events, and Golden Testudos", () => {

@@ -1,0 +1,498 @@
+[
+  {
+    "id": "rossborough-inn",
+    "answer": "Rossborough Inn",
+    "aliases": ["The Rossborough Inn", "Rossborough"],
+    "category": "Campus history",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "Construction on me began in 1798, decades before the university existed.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/The_Rossborough_Inn"
+      },
+      {
+        "text": "The newly established Maryland Agricultural College bought me in 1858.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/The_Rossborough_Inn"
+      },
+      {
+        "text": "During the Civil War I served as a Confederate headquarters.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/The_Rossborough_Inn"
+      },
+      {
+        "text": "I became the Faculty Club in 1954, and today I hold part of undergraduate admissions.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/The_Rossborough_Inn"
+      },
+      {
+        "text": "I'm the oldest building on campus, first built as an inn for travelers between Baltimore and Washington.",
+        "sourceUrl": "https://today.umd.edu/historical-inn-vestigation-49de9bf8-cb5c-40c2-b9b2-f33080a7cb38"
+      }
+    ],
+    "fact": "Land speculator Richard Ross built the inn for travelers on the road between Baltimore and Washington.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Rossborough_Inn",
+      "https://today.umd.edu/historical-inn-vestigation-49de9bf8-cb5c-40c2-b9b2-f33080a7cb38"
+    ],
+    "enabled": true,
+    "point": { "lat": 38.9853224, "lng": -76.9376257 },
+    "coordinateSource": "https://www.openstreetmap.org/way/23988920"
+  },
+  {
+    "id": "jim-henson-memorial",
+    "answer": "Jim Henson Memorial",
+    "aliases": [
+      "Jim Henson Statue",
+      "Henson Statue",
+      "Henson Memorial",
+      "Kermit Statue",
+      "Jim Henson and Kermit Statue"
+    ],
+    "category": "Arts and culture",
+    "difficulty": "easy",
+    "historyRelated": false,
+    "clues": [
+      {
+        "text": "Sculptor Jay Hall Carpenter cast me in bronze.",
+        "sourceUrl": "https://cnsmaryland.org/2003/09/24/hundreds-remember-muppets-creator-at-university-of-maryland-statue-dedication"
+      },
+      {
+        "text": "Hundreds gathered for my dedication on September 24, 2003.",
+        "sourceUrl": "https://cnsmaryland.org/2003/09/24/hundreds-remember-muppets-creator-at-university-of-maryland-statue-dedication"
+      },
+      {
+        "text": "My subject once designed poster art in the building I sit outside.",
+        "sourceUrl": "https://jimhensonlegacy.org/index.php/about/legacy-events-2/58-jim-henson-statue-dedicated-university-of-maryland-md"
+      },
+      {
+        "text": "My bronze figure relaxes on a bench in a memorial garden beside the student union.",
+        "sourceUrl": "https://umd.edu/about/landmarks"
+      },
+      {
+        "text": "A famous Terp puppeteer shares my bench with a green frog.",
+        "sourceUrl": "https://umd.edu/about/landmarks"
+      }
+    ],
+    "fact": "Henson Day is celebrated on campus every September 24, the anniversary of the statue's dedication.",
+    "sources": [
+      "https://cnsmaryland.org/2003/09/24/hundreds-remember-muppets-creator-at-university-of-maryland-statue-dedication",
+      "https://umd.edu/about/landmarks",
+      "https://stamp.umd.edu/directory/henson_day_stamp"
+    ],
+    "enabled": true,
+    "point": { "lat": 38.9876821, "lng": -76.9450582 },
+    "coordinateSource": "https://www.openstreetmap.org/node/2888484101"
+  },
+  {
+    "id": "jones-hill-house",
+    "answer": "Jones-Hill House",
+    "aliases": ["Jones Hill House", "Cole Field House", "Cole Fieldhouse", "Cole"],
+    "category": "Sports and recreation",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "I opened in 1955 as the Student Activities Building.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jones-Hill_House"
+      },
+      {
+        "text": "I hosted the 1966 NCAA men's basketball championship game.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jones-Hill_House"
+      },
+      {
+        "text": "Maryland men's basketball played its last game inside me on March 3, 2002.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jones-Hill_House"
+      },
+      {
+        "text": "A $196 million renovation turned me into football's indoor practice home and a sports medicine center.",
+        "sourceUrl": "https://mpower.maryland.edu/?p=6122"
+      },
+      {
+        "text": "In 2021 the former Cole Field House was renamed for the first Black men to integrate Maryland basketball and football.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jones-Hill_House"
+      }
+    ],
+    "fact": "The building is named for Billy Jones and Darryl Hill, who integrated Maryland men's basketball and football.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Jones-Hill_House",
+      "https://mpower.maryland.edu/?p=6122"
+    ],
+    "enabled": true,
+    "point": { "lat": 38.9881854, "lng": -76.9468943 },
+    "coordinateSource": "https://www.openstreetmap.org/way/23502754"
+  },
+  {
+    "id": "college-park-airport",
+    "answer": "College Park Airport",
+    "aliases": [
+      "College Park Aviation Museum",
+      "College Park Airfield",
+      "Aviation Museum"
+    ],
+    "category": "College Park",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "I joined the National Register of Historic Places in 1977.",
+        "sourceUrl": "https://apps.mht.maryland.gov/nr/NRDetail.aspx?NRID=438"
+      },
+      {
+        "text": "Civilian aircraft have used me since 1911.",
+        "sourceUrl": "https://www.nps.gov/articles/college-park-airport.htm"
+      },
+      {
+        "text": "The Army Signal Corps set me up in August 1909.",
+        "sourceUrl": "https://www.nps.gov/articles/college-park-airport.htm"
+      },
+      {
+        "text": "Wilbur Wright trained the government's first military pilots on my field.",
+        "sourceUrl": "https://www.nps.gov/articles/college-park-airport.htm"
+      },
+      {
+        "text": "I'm known as the world's oldest continuously operating airport, with an aviation museum beside my runway.",
+        "sourceUrl": "https://www.nps.gov/articles/college-park-airport.htm"
+      }
+    ],
+    "fact": "The College Park Aviation Museum on the airfield covers aviation history from the Wright brothers to today.",
+    "sources": [
+      "https://www.nps.gov/articles/college-park-airport.htm",
+      "https://apps.mht.maryland.gov/nr/NRDetail.aspx?NRID=438"
+    ],
+    "enabled": true,
+    "point": { "lat": 38.978837, "lng": -76.9222549 },
+    "coordinateSource": "https://www.openstreetmap.org/way/202541295"
+  },
+  {
+    "id": "frederick-douglass-square",
+    "answer": "Frederick Douglass Square",
+    "aliases": [
+      "Frederick Douglass Statue",
+      "Douglass Square",
+      "Douglass Statue",
+      "Statue of Frederick Douglass"
+    ],
+    "category": "Campus history",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "Conservators cleaned and protected my bronze in 2022.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Statue_of_Frederick_Douglass_(College_Park,_Maryland)"
+      },
+      {
+        "text": "A weathering-steel wall beside me is engraved with quotations.",
+        "sourceUrl": "https://arboretum.umd.edu/frederick-douglass-square"
+      },
+      {
+        "text": "A crowd dedicated me on November 18, 2015, in front of a campus library.",
+        "sourceUrl": "https://history.umd.edu/news/frederick-douglass-square-dedicated-wednesday-november-18-2015"
+      },
+      {
+        "text": "My statue shows a famous orator as a young man, mid-speech with one arm raised.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Statue_of_Frederick_Douglass_(College_Park,_Maryland)"
+      },
+      {
+        "text": "I honor Maryland's native son, the abolitionist who escaped slavery, on Hornbake Plaza.",
+        "sourceUrl": "https://arhu.umd.edu/news/university-maryland-dedicates-frederick-douglass-square-honor-marylands-native-son"
+      }
+    ],
+    "fact": "The square was funded by the university, private donors, the Maryland Commission on African American History and Culture, and the Maryland Historical Trust.",
+    "sources": [
+      "https://arhu.umd.edu/news/university-maryland-dedicates-frederick-douglass-square-honor-marylands-native-son",
+      "https://history.umd.edu/news/frederick-douglass-square-dedicated-wednesday-november-18-2015",
+      "https://education.umd.edu/node/34288"
+    ],
+    "enabled": true,
+    "point": { "lat": 38.9881682, "lng": -76.9420851 },
+    "coordinateSource": "https://www.openstreetmap.org/node/5894623060"
+  },
+  {
+    "id": "lake-artemesia",
+    "answer": "Lake Artemesia",
+    "aliases": ["Lake Artemesia Natural Area", "Artemesia"],
+    "category": "Gardens and outdoors",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "Developer Edwin A. Newman promoted my site for recreation in the 1890s.",
+        "sourceUrl": "https://streetcarsuburbs.news/lake-artemesia-has-layered-history/"
+      },
+      {
+        "text": "Part of Lakeland, a historically African American community, once stood on my land.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Lake_Artemesia"
+      },
+      {
+        "text": "Gravel dug from my basin helped build the base for Metro's Green Line.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Lake_Artemesia"
+      },
+      {
+        "text": "I opened to the public as a park in 1992.",
+        "sourceUrl": "https://archive.lakelandchp.com/places/290"
+      },
+      {
+        "text": "I'm a College Park lake ringed by a walking path, a short trip east of campus.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Lake_Artemesia"
+      }
+    ],
+    "fact": "The City of College Park bought the lake and surrounding Lakeland homes under an urban renewal program, and residents were forced to move.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lake_Artemesia",
+      "https://streetcarsuburbs.news/lake-artemesia-has-layered-history/",
+      "https://archive.lakelandchp.com/places/290"
+    ],
+    "enabled": true,
+    "point": { "lat": 38.9870267, "lng": -76.9214042 },
+    "coordinateSource": "https://www.openstreetmap.org/way/28288831"
+  },
+  {
+    "id": "umd-observatory",
+    "answer": "UMD Astronomy Observatory",
+    "aliases": [
+      "University of Maryland Observatory",
+      "UMD Observatory",
+      "Astronomy Observatory",
+      "Observatory"
+    ],
+    "category": "Science",
+    "difficulty": "hard",
+    "historyRelated": false,
+    "clues": [
+      {
+        "text": "My open-house talk ran rain or shine; the second half depended on the weather.",
+        "sourceUrl": "https://pages.astro.umd.edu/openhouse/2programs/open-house.html"
+      },
+      {
+        "text": "I used to host free public nights on the 5th and 20th of every month.",
+        "sourceUrl": "https://pages.astro.umd.edu/openhouse/2programs/open-house.html"
+      },
+      {
+        "text": "I sit off Metzerott Road, between Adelphi Road and University Boulevard.",
+        "sourceUrl": "https://pages.astro.umd.edu/openhouse/2programs/programs.html"
+      },
+      {
+        "text": "The Department of Astronomy runs me.",
+        "sourceUrl": "https://pages.astro.umd.edu/openhouse/2programs/programs.html"
+      },
+      {
+        "text": "Visitors came to me to look through telescopes at the night sky.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/University_of_Maryland_Observatory"
+      }
+    ],
+    "fact": "Check the astronomy department's site before visiting: as of 2026 the observatory was closed to public events.",
+    "sources": [
+      "https://pages.astro.umd.edu/openhouse/2programs/programs.html",
+      "https://en.wikipedia.org/wiki/University_of_Maryland_Observatory"
+    ],
+    "enabled": true,
+    "point": { "lat": 39.0019695, "lng": -76.956086 },
+    "coordinateSource": "https://www.openstreetmap.org/way/386357787"
+  },
+  {
+    "id": "glenn-l-martin-wind-tunnel",
+    "answer": "Glenn L. Martin Wind Tunnel",
+    "aliases": [
+      "Martin Wind Tunnel",
+      "Wind Tunnel",
+      "Wind Tunnel Building",
+      "Glenn Martin Wind Tunnel"
+    ],
+    "category": "Engineering",
+    "difficulty": "hard",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "Much of my work was classified until 1970.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Glenn_L._Martin_Wind_Tunnel"
+      },
+      {
+        "text": "Ford's Taurus is among my best-known projects.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Glenn_L._Martin_Wind_Tunnel"
+      },
+      {
+        "text": "Since 1949 I've run more than 2,200 tests for about 300 clients.",
+        "sourceUrl": "https://aero.umd.edu/news/story/glenn-l-martin-wind-tunnel-through-the-years"
+      },
+      {
+        "text": "In 2025 the Vertical Flight Society named me a heritage site.",
+        "sourceUrl": "https://aero.umd.edu/news/story/wind-tunnel-designated-a-vertical-flight-heritage-site"
+      },
+      {
+        "text": "An aviation pioneer's gift built me so engineers could blow air past scale models.",
+        "sourceUrl": "https://aero.umd.edu/history"
+      }
+    ],
+    "fact": "Martin Aircraft was the tunnel's main early customer; Lockheed, the Naval Ordnance Laboratory and carmakers tested there too.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Glenn_L._Martin_Wind_Tunnel",
+      "https://aero.umd.edu/news/story/glenn-l-martin-wind-tunnel-through-the-years"
+    ],
+    "enabled": true,
+    "point": { "lat": 38.989941, "lng": -76.9369001 },
+    "coordinateSource": "https://www.openstreetmap.org/way/23972957"
+  },
+  {
+    "id": "bob-turtle-smith-stadium",
+    "answer": "Bob \"Turtle\" Smith Stadium",
+    "aliases": [
+      "Bob Turtle Smith Stadium",
+      "Turtle Smith Stadium",
+      "Shipley Field",
+      "Shipley Field at Bob Turtle Smith Stadium"
+    ],
+    "category": "Athletics",
+    "difficulty": "medium",
+    "historyRelated": false,
+    "clues": [
+      {
+        "text": "I opened on April 3, 1954.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bob_%22Turtle%22_Smith_Stadium"
+      },
+      {
+        "text": "In 1968 a Major League team practiced on me after its home opener was postponed.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bob_%22Turtle%22_Smith_Stadium"
+      },
+      {
+        "text": "A seven-figure gift from a 1963 alumnus added his nickname to my name in 2010.",
+        "sourceUrl": "https://umterps.com/sports/2018/6/18/bob-turtle-smith-stadium"
+      },
+      {
+        "text": "My field honors H. Burton Shipley, Maryland's coach from 1924 to 1960.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bob_%22Turtle%22_Smith_Stadium"
+      },
+      {
+        "text": "Terrapin baseball plays its home games on my diamond.",
+        "sourceUrl": "https://umterps.com/sports/2018/6/18/bob-turtle-smith-stadium"
+      }
+    ],
+    "fact": "The same donors created Maryland's first fully endowed baseball scholarship.",
+    "sources": [
+      "https://umterps.com/sports/2018/6/18/bob-turtle-smith-stadium",
+      "https://en.wikipedia.org/wiki/Bob_%22Turtle%22_Smith_Stadium"
+    ],
+    "enabled": true,
+    "point": { "lat": 38.9892976, "lng": -76.9444091 },
+    "coordinateSource": "https://www.openstreetmap.org/way/980367325"
+  },
+  {
+    "id": "umd-golf-course",
+    "answer": "University of Maryland Golf Course",
+    "aliases": ["UMD Golf Course", "Maryland Golf Course", "Golf Course"],
+    "category": "Sports and recreation",
+    "difficulty": "medium",
+    "historyRelated": false,
+    "clues": [
+      {
+        "text": "Architects George W. Cobb and William Love laid me out.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/University_of_Maryland_Golf_Course"
+      },
+      {
+        "text": "I play to par 71 after renovations in 2008 and 2009.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/University_of_Maryland_Golf_Course"
+      },
+      {
+        "text": "I stretch along the north edge of campus.",
+        "sourceUrl": "https://umterps.com/sports/2018/6/18/maryland-golf-course"
+      },
+      {
+        "text": "My phone number ends in a four-letter word: 301-314-GOLF.",
+        "sourceUrl": "https://www.golf.umd.edu/"
+      },
+      {
+        "text": "Terrapin men's and women's golf teams play home rounds on my 18 holes.",
+        "sourceUrl": "https://umterps.com/sports/2018/6/18/maryland-golf-course"
+      }
+    ],
+    "fact": "Maryland Athletics describes it as an 18-hole semi-private championship course.",
+    "sources": [
+      "https://umterps.com/sports/2018/6/18/maryland-golf-course",
+      "https://en.wikipedia.org/wiki/University_of_Maryland_Golf_Course"
+    ],
+    "enabled": true,
+    "point": { "lat": 38.9948467, "lng": -76.9553946 },
+    "coordinateSource": "https://www.openstreetmap.org/way/51231199"
+  },
+  {
+    "id": "marie-mount-hall",
+    "answer": "Marie Mount Hall",
+    "aliases": ["Marie Mount", "Mount Hall"],
+    "category": "Campus history",
+    "difficulty": "hard",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "My first name, given in 1959, was Margaret Brent Hall.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/List_of_University_of_Maryland,_College_Park_Campus_Buildings"
+      },
+      {
+        "text": "I began as a Home Economics building on the Mall, an addition to Silvester Hall.",
+        "sourceUrl": "https://sites.google.com/umd.edu/umd-campus-history-map/home/marie-mount-hall"
+      },
+      {
+        "text": "My namesake chaired Maryland's state Nutrition Committee.",
+        "sourceUrl": "https://www.e-yearbook.com/yearbooks/University_Maryland_Terrapin_Yearbook/1941/Page_31.html"
+      },
+      {
+        "text": "I'm named for a longtime dean of the College of Home Economics.",
+        "sourceUrl": "https://exhibitions.lib.umd.edu/macmil/letm"
+      },
+      {
+        "text": "Campus ghost tours stop at me: my namesake, Miss Mount, is said to still roam inside.",
+        "sourceUrl": "https://sites.google.com/umd.edu/umd-campus-history-map/home/marie-mount-hall"
+      }
+    ],
+    "fact": "The College of Home Economics that Marie Mount led was established in 1919.",
+    "sources": [
+      "https://exhibitions.lib.umd.edu/macmil/letm",
+      "https://sites.google.com/umd.edu/umd-campus-history-map/home/marie-mount-hall",
+      "https://www.e-yearbook.com/yearbooks/University_Maryland_Terrapin_Yearbook/1930/Page_28.html"
+    ],
+    "enabled": true,
+    "point": { "lat": 38.9850147, "lng": -76.9407828 },
+    "coordinateSource": "https://www.openstreetmap.org/way/23544831"
+  },
+  {
+    "id": "miller-administration-building",
+    "answer": "Thomas V. Miller Jr. Administration Building",
+    "aliases": [
+      "Main Administration Building",
+      "Administration Building",
+      "Main Admin",
+      "Miller Administration Building",
+      "Mike Miller Administration Building"
+    ],
+    "category": "Campus history",
+    "difficulty": "medium",
+    "historyRelated": true,
+    "clues": [
+      {
+        "text": "A UMD Libraries exhibit dates my completion to 1940.",
+        "sourceUrl": "https://exhibitions.lib.umd.edu/macmil/letp"
+      },
+      {
+        "text": "I anchor the eastern end of the campus's main quadrangle.",
+        "sourceUrl": "https://sah-archipedia.org/buildings/MD-01-CR25"
+      },
+      {
+        "text": "The Board of Regents approved my current name in May 2020.",
+        "sourceUrl": "https://umdrightnow.umd.edu/news-releases/university-maryland-main-administration-building-named-thomas-v-mike-miller-jr"
+      },
+      {
+        "text": "I'm named for a longtime Maryland Senate President everyone called Mike.",
+        "sourceUrl": "https://umdrightnow.umd.edu/news-releases/university-maryland-main-administration-building-named-thomas-v-mike-miller-jr"
+      },
+      {
+        "text": "I'm the main administration building on Regents Drive, facing McKeldin Mall.",
+        "sourceUrl": "https://umdrightnow.umd.edu/news-releases/university-maryland-main-administration-building-named-thomas-v-mike-miller-jr"
+      }
+    ],
+    "fact": "The university named the building for Miller to honor decades of support for the campus's transformation.",
+    "sources": [
+      "https://umdrightnow.umd.edu/news-releases/university-maryland-main-administration-building-named-thomas-v-mike-miller-jr",
+      "https://today.umd.edu/thomas-v-mike-miller-jr-honored-decades-support-transformation-campus-73f9ede7-5ca3-4120-8641-092c7d932d6b"
+    ],
+    "enabled": true,
+    "point": { "lat": 38.9860016, "lng": -76.939787 },
+    "coordinateSource": "https://www.openstreetmap.org/way/23544752"
+  }
+]
