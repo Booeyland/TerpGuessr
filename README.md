@@ -124,7 +124,7 @@ Export your collection and replace `src/locations.json` with the export's `locat
 
 ## Photo provenance and coordinates
 
-The collection contains **60 authentic Wikimedia Commons campus-area photographs: 48 playable photos across 26 physical location groups and 12 withheld photos** retained in the editor with review notes. The active pool uses original EXIF camera GPS or explicit Commons P1259 photographer-viewpoint statements, checked against the scene. P9149 depicted-place coordinates are never substituted for camera positions. These are real photos; the generated visual concept is only a design reference and is not a gameplay asset.
+The collection contains **68 authentic Wikimedia Commons campus-area photographs: 56 playable photos across 33 physical location groups and 12 withheld photos** retained in the editor with review notes. The active pool uses original EXIF camera GPS or explicit Commons P1259 photographer-viewpoint statements, checked against the scene. P9149 depicted-place coordinates are never substituted for camera positions. These are real photos; the generated visual concept is only a design reference and is not a gameplay asset.
 
 The complete machine-readable attribution is in [`public/photo-credits.json`](public/photo-credits.json), and location metadata is in [`src/locations.json`](src/locations.json). Files were resized and re-encoded to WebP, their metadata removed, and responsive display may crop the edges. Each photo remains under its source Creative Commons license; follow its attribution and ShareAlike terms when redistributing an adapted image. Code and UI do not change those individual image licenses. The hero uses the same licensed McKeldin Mall photograph as the collection.
 

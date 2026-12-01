@@ -1,5 +1,5 @@
 import type { Point } from "./types";
-export const DATASET_REVISION = "camera-positions-v3-expanded";
+export const DATASET_REVISION = "camera-positions-v4-more-photos";
 export const LEGACY_BUNDLED_POINTS: Record<string, Point> = {
   p01: {
     lat: 38.985667,
